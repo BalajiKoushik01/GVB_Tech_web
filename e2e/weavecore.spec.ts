@@ -85,6 +85,9 @@ test('saree photo mode requires a fabric selection and extracts a smaller repeat
 
 test('assemble separate border and body projects and export the joined design', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  // Prove the client studio has hydrated before dispatching its file-input change.
+  await page.getByRole('button', { name: 'Try the sample design' }).click();
+  await expect(page.getByLabel('Editable indexed design')).toBeVisible();
   const makePanel = (name: string, palette: number[][], names: string[], indices: number[]) => ({
     name: name + '.json',
     mimeType: 'application/json',
