@@ -83,3 +83,54 @@ test('tiling to exact dimensions keeps indexed dots and crops the final copies',
   assert.deepEqual(panel.palette, input.palette);
   assert.throws(() => tileToSize(input, 5000, 5000));
 });
+
+test('photo analysis rejects a crop outside the saree and crossing a concave panel', async () => {
+  const { analysisSchema, cropInsidePanel } = await import('../src/lib/weavecore/photo-analysis.ts');
+  const outline = [[100, 100], [900, 100], [900, 900], [100, 900]];
+  const panel = { kind: 'pallu', outline, crop: [[200, 200], [700, 200], [700, 700], [200, 700]] };
+  assert.equal(analysisSchema.safeParse({ saree: [outline], panels: [panel], zari: [] }).success, true);
+  assert.equal(cropInsidePanel(panel, [outline]), true);
+  assert.equal(cropInsidePanel(panel, []), false);
+  assert.equal(cropInsidePanel({ ...panel, outline: [[100, 100], [900, 100], [900, 900], [450, 450], [100, 900]] }, [outline]), false);
+  assert.equal(cropInsidePanel({ ...panel, crop: [panel.crop[0], panel.crop[2], panel.crop[1], panel.crop[3]] }, [outline]), false);
+  assert.equal(analysisSchema.safeParse({ saree: [outline], panels: [{ ...panel, kind: 'person' }], zari: [] }).success, false);
+});
+
+test('native transforms preserve duplicate RGB slot identities and named regions', async () => {
+  const { rotateQuarter, resizeIndexed, paintSelection } = await import('../src/app/tools/weavecore/model.ts');
+  const d = {
+    schema: 'weavecore.indexed.v1', width: 3, height: 2, palette: [[0,0,0],[10,20,30],[10,20,30]],
+    names: ['Ground','Zari A','Zari B'], pixels: Uint8Array.of(0,1,2,2,1,0),
+    regions: [{ name: 'Border', x: 0, y: 0, width: 2, height: 1 }],
+    provenance: {}, report: { used_colors: 3, rgb_mae: null, exact_sampled_rgb: null, notes: [] },
+  };
+  const r = rotateQuarter(d, true);
+  assert.deepEqual([...r.pixels], [2,0,1,1,0,2]);
+  assert.deepEqual(r.regions, [{ name: 'Border', x: 1, y: 0, width: 1, height: 2 }]);
+  assert.deepEqual(rotateQuarter(r, false), d);
+  const padded = resizeIndexed(d, 4, 2, 'canvas', 2);
+  assert.deepEqual([...padded.pixels], [0,1,2,2,2,1,0,2]);
+  assert.deepEqual(resizeIndexed(d, 6, 1, 'scale', 0).pixels, Uint8Array.of(0,0,1,1,2,2));
+  assert.deepEqual([...paintSelection(d, d.regions[0], 2).pixels], [2,2,2,2,1,0]);
+  assert.throws(() => resizeIndexed(d, 10000, 10000, 'scale', 0), /four million/);
+  assert.deepEqual(d.pixels, Uint8Array.of(0,1,2,2,1,0));
+});
+
+test('layer composites keep unchanged duplicate slots and reject ambiguous, new or transparent colors', async () => {
+  const { applyExactComposite } = await import('../src/app/tools/weavecore/model.ts');
+  const design = {
+    width: 3, height: 1, palette: [[0,0,0],[20,30,40],[20,30,40]],
+    names: ['Ground','Zari A','Zari B'], regions: [], pixels: Uint8Array.of(0,1,2),
+  };
+  const image = Uint8ClampedArray.of(0,0,0,255,20,30,40,255,20,30,40,255);
+  assert.deepEqual(applyExactComposite(design, 3, 1, image).pixels, design.pixels);
+  image.set([0,0,0,255], 8);
+  assert.deepEqual([...applyExactComposite(design, 3, 1, image).pixels], [0,1,0]);
+  image.set([20,30,40,255], 0);
+  assert.throws(() => applyExactComposite(design, 3, 1, image), /more than one yarn slot/);
+  image[0] = 29;
+  assert.throws(() => applyExactComposite(design, 3, 1, image), /new colors/);
+  image[3] = 0;
+  assert.throws(() => applyExactComposite(design, 3, 1, image), /transparency/);
+  assert.throws(() => applyExactComposite(design, 1, 3, image), /different dimensions/);
+});
