@@ -27,6 +27,7 @@ test('visitors can open the trial, edit a sample and export indexed artwork', as
 
 test('saree photo mode requires a fabric selection and extracts a smaller repeat', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   const encoded = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 96;
@@ -85,6 +86,7 @@ test('saree photo mode requires a fabric selection and extracts a smaller repeat
 
 test('assemble separate border and body projects and export the joined design', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   // Prove the client studio has hydrated before dispatching its file-input change.
   await page.getByRole('button', { name: 'Try the sample design' }).click();
   await expect(page.getByLabel('Editable indexed design')).toBeVisible();
@@ -125,6 +127,7 @@ test('automatic panel proposals prepare an editable draft without crop clicks', 
     ],
   } }));
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   const png = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 96;
@@ -157,6 +160,7 @@ test('a hosted layer edit returns a PNG source while preserving the indexed desi
     </script>`,
   }));
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('button', { name: 'Try the sample design' }).click();
   await page.getByRole('button', { name: 'Open Photopea workspace' }).click();
   await page.getByRole('button', { name: 'Send current design copy' }).click();
@@ -167,6 +171,7 @@ test('a hosted layer edit returns a PNG source while preserving the indexed desi
 
 test('native drawing and transforms survive project reopen and indexed BMP export', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('button', {name: 'Try the sample design'}).click();
   const canvas = page.getByLabel('Editable indexed design');
   await expect(canvas).toBeVisible();
@@ -206,6 +211,7 @@ test('native drawing and transforms survive project reopen and indexed BMP expor
 
 test('extract exactly one editable repeat from a flat screenshot and export just the tile', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('button',{ name: 'Try the sample design' }).click();
   const encoded = await page.evaluate(() => {
     const canvas = document.createElement('canvas');

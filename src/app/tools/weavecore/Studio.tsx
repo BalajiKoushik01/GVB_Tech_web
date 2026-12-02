@@ -1,7 +1,7 @@
 'use client';
 
 /* eslint-disable @next/next/no-img-element -- local blob previews require original pixel dimensions */
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { applyExactComposite, bmp, clone, crop, Design, extractExactRepeat, fill, flip, fromJSON, pasteMotif, paintRectangle, paintSelection, resizeIndexed, rotateQuarter, Region, RepeatMode, repeatSource, replaceIndex, RGB, seams, serialize, sizeOK, stroke, tile, tileToSize, validRegion } from './model';
 import { extractLocally, sampleDesign } from './local-extraction';
 import { analyzePhoto } from './analyze-photo';
@@ -21,7 +21,9 @@ function save(data: BlobPart, name: string, type: string) {
 function NumberField({ label, value, onChange, min = 1, max = 16384 }: { label: string; value: number; onChange: (n: number) => void; min?: number; max?: number }) {
   return <label>{label}<input type="number" min={min} max={max} value={value} onChange={e => onChange(Number(e.target.value))} /></label>;
 }
+const subscribeToReady = () => () => {};
 export default function Studio() {
+  const ready = useSyncExternalStore(subscribeToReady, () => true, () => false);
   const [design, setDesign] = useState<Design | null>(null), [file, setFile] = useState<File | null>(null);
   const [sourceURL, setSourceURL] = useState(''), [sourceSize, setSourceSize] = useState([0, 0]);
   const [width, setWidth] = useState(1200), [height, setHeight] = useState(800), [colors, setColors] = useState(16);
@@ -284,14 +286,14 @@ export default function Studio() {
   }
   const seam = useMemo(() => design ? seams(design) : null, [design]);
   const counts = useMemo(() => { const values = new Uint32Array(design?.palette.length || 1); design?.pixels.forEach(i => values[i]++); return values; }, [design]);
-  return <div className="studio">
-    <header className="studio-header"><div className="studio-brand"><span className="weave-mark">▦</span><span>WeaveCore<small>INDEXED DESIGN STUDIO</small></span></div><span className="studio-tag">From reference to editable pixels</span><div className="button-row"><button onClick={newDesign}>New blank design</button><button onClick={() => fileInput.current?.click()}>Open image / project</button></div><input ref={fileInput} hidden type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.json" onChange={e => { if (e.target.files?.[0]) void choose(e.target.files[0]); e.target.value = ''; }} /></header>
-    <div className="studio-banner"><p>Public trial · Local editing and optional AI photo analysis</p><button type="button" onClick={() => { if (!dirty || window.confirm("Replace the current design? Save your project first if you need it.")) { install(sampleDesign()); setDirty(false); setError(""); setNotice("Sample loaded. Choose a swatch and try the pencil."); } }}>Load sample design</button></div>
+  return <div className="studio" data-ready={ready}>
+    <header className="studio-header"><div className="studio-brand"><span className="weave-mark">▦</span><span>WeaveCore<small>INDEXED DESIGN STUDIO</small></span></div><span className="studio-tag">From reference to editable pixels</span><div className="button-row"><button disabled={!ready} onClick={newDesign}>New blank design</button><button disabled={!ready} onClick={() => fileInput.current?.click()}>Open image / project</button></div><input ref={fileInput} hidden disabled={!ready} type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.json" onChange={e => { if (e.target.files?.[0]) void choose(e.target.files[0]); e.target.value = ''; }} /></header>
+    <div className="studio-banner"><p>Public trial · Local editing and optional AI photo analysis</p><button type="button" disabled={!ready} onClick={() => { if (!dirty || window.confirm("Replace the current design? Save your project first if you need it.")) { install(sampleDesign()); setDirty(false); setError(""); setNotice("Sample loaded. Choose a swatch and try the pencil."); } }}>Load sample design</button></div>
     {(error || notice) && <div className={error ? 'studio-message error' : 'studio-message'} role={error ? 'alert' : 'status'}>{error || notice}</div>}
     <div className="studio-layout">
       <aside className="studio-left">
         <section><h2>Reference & extraction</h2><p className="muted">Start with a flat CAD screenshot or the clearest visible repeat. Remove app controls with the four-point crop.</p>
-          <button className="upload-area" onClick={() => fileInput.current?.click()}>{file ? file.name : '＋ Choose a saree design'}<small>PNG · JPG · BMP · TIFF · WebP · Project</small></button>
+          <button className="upload-area" disabled={!ready} onClick={() => fileInput.current?.click()}>{file ? file.name : '＋ Choose a saree design'}<small>PNG · JPG · BMP · TIFF · WebP · Project</small></button>
           {file && <label>Image type
             <select value={sourceKind} onChange={event => {
               const photo = event.target.value === 'photo';
@@ -432,7 +434,7 @@ export default function Studio() {
           </div>}
           <div className="repeat-heading"><h2>Repeat inspection</h2><button onClick={() => setRepeat(v => !v)}>{repeat ? 'Hide' : 'Show 3 × 3 preview'}</button></div>{repeat && <div className="repeat-preview"><canvas ref={preview} /></div>}
           <p className="muted">Edge index differences: horizontal {(seam!.x * 100).toFixed(1)}% · vertical {(seam!.y * 100).toFixed(1)}%. This is a seam diagnostic, not a guarantee of a seamless motif.</p>
-        </> : <div className="studio-empty"><div className="woven-art" /><span className="eyebrow">DESIGNED FOR THE DOT WORK</span><h1>Keep every<br />detail intentional.</h1><p>Extract your saree artwork into a real indexed canvas. Refine zari, meena, borders and repeats at the pixel level, then export an editable bitmap.</p><button className="primary" onClick={() => { install(sampleDesign()); setDirty(false); }}>Try the sample design</button><div className="empty-features"><span>Exact palette preservation</span><span>Pixel editing & undo</span><span>8-bit BMP export</span></div></div>}
+        </> : <div className="studio-empty"><div className="woven-art" /><span className="eyebrow">DESIGNED FOR THE DOT WORK</span><h1>Keep every<br />detail intentional.</h1><p>Extract your saree artwork into a real indexed canvas. Refine zari, meena, borders and repeats at the pixel level, then export an editable bitmap.</p><button className="primary" disabled={!ready} onClick={() => { install(sampleDesign()); setDirty(false); }}>Try the sample design</button><div className="empty-features"><span>Exact palette preservation</span><span>Pixel editing & undo</span><span>8-bit BMP export</span></div></div>}
       </section>
       <aside className="studio-right">
         <PanelAssembly design={design} selection={selection} onAssemble={assembled => {
