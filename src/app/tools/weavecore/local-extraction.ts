@@ -2,16 +2,22 @@ import { reconstructRepeat, CellSource } from '../../../lib/weavecore/reconstruc
 import { adaptivePalette } from './photo-palette';
 import { detectRepeat } from './repeat-detection';
 import { readIndexedBmp } from './indexed-bmp';
-import { sizeOK, type Design, type RGB } from './model';
+import { nativePixelBounds, sizeOK, type Design, type RGB } from './model';
 
-type Options = { width: number; height: number; colors: number; mode: string; corners: number[][]; photo?: "repeat" | "motif"; occlusion?: number[][]; repeatCounts?: { across: number; down: number } };
+type Options = { width: number; height: number; colors: number; mode: string; corners: number[][]; photo?: "repeat" | "motif"; occlusion?: number[][]; repeatCounts?: { across: number; down: number }; nativeExact?: boolean };
 
-export async function extractLocally(file: File, { width, height, colors: paletteBudget, mode, corners, photo, occlusion, repeatCounts }: Options): Promise<Design> {
-  if (!sizeOK(width, height)) throw Error('Choose valid output dimensions, up to four million cells.');
+export async function extractLocally(file: File, { width, height, colors: paletteBudget, mode, corners, photo, occlusion, repeatCounts, nativeExact = false }: Options): Promise<Design> {
+  if (!nativeExact && !sizeOK(width, height)) throw Error('Choose valid output dimensions, up to four million cells.');
+  if (nativeExact && (photo || mode !== 'preserve')) throw Error('Exact repeats require flat artwork with original colors.');
+  const bounds = (w: number, h: number) => nativeExact ? nativePixelBounds(w, h, corners) : null;
   if (photo && corners.length !== 4) throw Error('Mark four corners around the fabric only.');
   const bmp = mode === 'preserve' ? readIndexedBmp(await file.arrayBuffer()) : null;
   if (bmp) {
-    const pixels = sampleGrid(width, height, bmp.width, bmp.height, corners, bmp.indexAt);
+    const native = bounds(bmp.width, bmp.height);
+    if (native) ({ width, height } = native);
+    const pixels = native
+      ? Uint8Array.from({ length: width * height }, (_, i) => bmp.indexAt(native.x + i % width, native.y + Math.floor(i / width)))
+      : sampleGrid(width, height, bmp.width, bmp.height, corners, bmp.indexAt);
     return {
       schema: 'weavecore.indexed.v1', width, height, pixels, palette: bmp.palette,
       names: bmp.palette.map((_, index) => `Color ${index}`), regions: [],
@@ -24,13 +30,16 @@ export async function extractLocally(file: File, { width, height, colors: palett
   });
   try {
     if (image.width * image.height > 24_000_000) throw Error('Choose an image with up to 24 million pixels.');
+    const native = bounds(image.width, image.height);
+    if (native) ({ width, height } = native);
     const canvas = document.createElement('canvas');
-    canvas.width = image.width;
-    canvas.height = image.height;
+    canvas.width = native?.width ?? image.width;
+    canvas.height = native?.height ?? image.height;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) throw Error('Image editing is unavailable in this browser.');
-    ctx.drawImage(image, 0, 0);
-    const source = ctx.getImageData(0, 0, image.width, image.height).data;
+    if (native) ctx.drawImage(image, native.x, native.y, native.width, native.height, 0, 0, native.width, native.height);
+    else ctx.drawImage(image, 0, 0);
+    const source = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     const excluded = (x: number, y: number) => {
       if (!occlusion || occlusion.length !== 2) return false;
       const [a, b] = occlusion;
@@ -149,8 +158,8 @@ export async function extractLocally(file: File, { width, height, colors: palett
     const map = new Map<number, number>();
     let palette: RGB[] = [];
     const sampled = mode === 'reduce' ? new Uint8Array(width * height * 3) : null;
-    let pixels = sampleGrid(width, height, image.width, image.height, corners, (x, y, cell) => {
-      const offset = (y * image.width + x) * 4;
+    let pixels = sampleGrid(width, height, canvas.width, canvas.height, native ? [] : corners, (x, y, cell) => {
+      const offset = (y * canvas.width + x) * 4;
       if (!combine && source[offset + 3] !== 255) throw Error('Flatten transparent pixels onto a background before opening the image.');
       const rgb: RGB = combine ? combine(cell % width, Math.floor(cell / width)) : [source[offset], source[offset + 1], source[offset + 2]];
       if (sampled) {
