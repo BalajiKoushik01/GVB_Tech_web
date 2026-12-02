@@ -255,3 +255,38 @@ export function applyExactComposite(d: Design, width: number, height: number, rg
   }
   return out;
 }
+
+/** Find the primitive translational tile of an exact indexed screenshot. */
+export function extractExactRepeat(d: Design): Design {
+  const first = d.pixels[0];
+  if (!d.pixels.some(index => index !== first)) throw Error('This patch is a solid color. Select a repeating motif.');
+  function period(horizontal: boolean) {
+    const length = horizontal ? d.width : d.height;
+    const cross = horizontal ? d.height : d.width;
+    const step = horizontal ? 1 : d.width;
+    const stride = horizontal ? d.width : 1;
+    function equal(a: number, b: number) {
+      for (let i = 0; i < cross; i++) {
+        if (d.pixels[i * stride + a * step] !== d.pixels[i * stride + b * step]) return false;
+      }
+      return true;
+    }
+    const prefix = new Uint32Array(length);
+    for (let i = 1; i < length; i++) {
+      let j = prefix[i - 1];
+      while (j > 0 && !equal(i, j)) j = prefix[j - 1];
+      prefix[i] = equal(i, j) ? j + 1 : 0;
+    }
+    const p = length - prefix[length - 1];
+    return p * 2 <= length ? p : length;
+  }
+  const width = period(true), height = period(false);
+  if (width === d.width && height === d.height) throw Error('No exact repeat found. Crop out screenshot controls or use the photo repeat workflow for fabric with lighting or perspective.');
+  const out = crop(d, { name: 'Repeat tile', x: 0, y: 0, width, height });
+  out.provenance = { ...out.provenance, exactRepeatSource: { width: d.width, height: d.height } };
+  out.report = {
+    ...out.report, used_colors: new Set(out.pixels).size,
+    notes: [`One exact ${width} × ${height} tile reproduces the entire sampled ${d.width} × ${d.height} source by straight repetition.`, ...out.report.notes],
+  };
+  return out;
+}

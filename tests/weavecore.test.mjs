@@ -134,3 +134,20 @@ test('layer composites keep unchanged duplicate slots and reject ambiguous, new 
   assert.throws(() => applyExactComposite(design, 3, 1, image), /transparency/);
   assert.throws(() => applyExactComposite(design, 1, 3, image), /different dimensions/);
 });
+
+test('exact repeat extracts the smallest tile and verifies partial final copies', async () => {
+  const { extractExactRepeat, tileToSize } = await import('../src/app/tools/weavecore/model.ts');
+  const tile = {
+    schema: 'weavecore.indexed.v1', width: 3, height: 2,
+    palette: [[0,0,0],[255,255,0],[255,255,0]], names: ['Ground','Gold A','Gold B'],
+    pixels: Uint8Array.of(0,1,2,2,0,1), regions: [], provenance: {},
+    report: { used_colors: 3, rgb_mae: 0, exact_sampled_rgb: true, notes: [] },
+  };
+  const full = tileToSize(tile, 10, 7);
+  const r = extractExactRepeat(full);
+  assert.deepEqual([r.width,r.height], [3,2]);
+  assert.deepEqual(r.pixels, tile.pixels);
+  assert.deepEqual(tileToSize(r, 10, 7).pixels, full.pixels);
+  assert.throws(() => extractExactRepeat(tile), /No exact repeat/);
+  assert.throws(() => extractExactRepeat({ ...full, pixels: new Uint8Array(70) }), /solid color/);
+});

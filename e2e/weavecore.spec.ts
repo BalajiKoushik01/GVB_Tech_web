@@ -176,6 +176,7 @@ test('native drawing and transforms survive project reopen and indexed BMP expor
   await expect(canvas).toHaveAttribute('width', '5');
   await page.getByLabel('Zoom', {exact: true}).selectOption('8');
   await page.getByRole('button', {name: 'Line', exact: true}).click();
+  await canvas.scrollIntoViewIfNeeded();
   const bounds = (await canvas.boundingBox())!;
   await page.mouse.move(bounds.x + 4, bounds.y + 4);
   await page.mouse.down();
@@ -201,4 +202,34 @@ test('native drawing and transforms survive project reopen and indexed BMP expor
   expect(data.readInt32LE(22)).toBe(5);
   const start = data.readUInt32LE(10);
   for (let row = 0; row < 5; row++) expect([...data.subarray(start + row * 4, start + row * 4 + 4)]).toEqual([0,0,1,0]);
+});
+
+test('extract exactly one editable repeat from a flat screenshot and export just the tile', async ({ page }) => {
+  await page.goto('/tools/weavecore');
+  await page.getByRole('button',{ name: 'Try the sample design' }).click();
+  const encoded = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 10;
+    canvas.height = 7;
+    const context = canvas.getContext('2d')!;
+    const colors = ['#182042','#deb259','#496a51'];
+    const tile = [0,1,2,2,0,1];
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 10; x++) {
+      context.fillStyle = colors[tile[(y % 2) * 3 + x % 3]];
+      context.fillRect(x,y,1,1);
+    }
+    return canvas.toDataURL().split(',')[1];
+  });
+  await page.locator('.studio-header input[type=file]').setInputFiles({ name: 'repeat.png', mimeType: 'image/png', buffer: Buffer.from(encoded, 'base64') });
+  await expect(page.getByLabel('Output columns')).toHaveValue('10');
+  await page.getByRole('button',{ name: 'Extract one exact repeat' }).click();
+  await expect(page.getByText('One exact repeat extracted.', { exact: false })).toBeVisible();
+  await expect(page.getByLabel('Editable indexed design')).toHaveAttribute('width','3');
+  const output = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export indexed BMP', exact: true }).click();
+  const data = await readFile(await (await output).path());
+  expect(data.readUInt16LE(28)).toBe(8);
+  expect([data.readInt32LE(18),data.readInt32LE(22)]).toEqual([3,2]);
+  const start = data.readUInt32LE(10);
+  expect([...data.subarray(start,start + 8)]).toEqual([2,0,1,0,0,1,2,0]);
 });

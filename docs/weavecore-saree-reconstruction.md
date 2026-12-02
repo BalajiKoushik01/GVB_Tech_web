@@ -71,3 +71,7 @@ Start with a blank indexed design or import a screenshot, photograph, bitmap or 
 For a draped photo, use manual four-corner extraction without uploading, or opt into provider-based analysis where enabled. Review a proposed crop before extracting; model-proposed masks and crop drafts are not verified garment boundaries. A unique or poorly evidenced patch stays a patch, not a claimed repeat.
 
 Use the optional hosted layer workspace for PSD, masks and text. Keep the layered PSD and indexed project as separate source files. A returned composite starts as a separate RGB reference. If its dimensions match, unchanged pixels keep their original yarn slots and changed pixels can use only unambiguous existing colors. Other returns require a deliberate re-extraction. Use only sample or permissioned artwork for provider testing.
+
+### Extract only the master tile
+
+On flat, indexed or flat-color artwork, use **Extract one exact repeat** to keep only the smallest straight-tiling block with at least two observed copies in one direction. The test compares palette indices, not display color, so visually identical yarn slots stay distinct on indexed input. For photographed fabric, choose **Find and extract repeat** on a clear rectified patch. Its estimate is reviewable, not an exact reconstruction claim.
