@@ -151,3 +151,11 @@ test('exact repeat extracts the smallest tile and verifies partial final copies'
   assert.throws(() => extractExactRepeat(tile), /No exact repeat/);
   assert.throws(() => extractExactRepeat({ ...full, pixels: new Uint8Array(70) }), /solid color/);
 });
+
+test('exact repeat native source geometry rejects skew and keeps inclusive crop pixels', async () => {
+  const { nativePixelBounds } = await import('../src/app/tools/weavecore/model.ts');
+  assert.deepEqual(nativePixelBounds(10,7,[]), {x:0,y:0,width:10,height:7});
+  assert.deepEqual(nativePixelBounds(10,7,[[2,1],[5,1],[5,4],[2,4]]), {x:2,y:1,width:4,height:4});
+  assert.throws(() => nativePixelBounds(10,7,[[2,1],[5,2],[5,4],[2,4]]), /straight rectangular/);
+  assert.throws(() => nativePixelBounds(10,7,[[2,1],[10,1],[10,4],[2,4]]), /source rectangle/);
+});

@@ -178,10 +178,10 @@ export default function Studio() {
     if (!file) return;
     setBusy(true); setError(''); setNotice('');
     try {
-      if (!sizeOK(width, height)) throw Error('Choose valid dimensions, up to four million pixels.');
+      if (!oneRepeat && !sizeOK(width, height)) throw Error('Choose valid dimensions, up to four million pixels.');
       if (corners.length !== 0 && corners.length !== 4) throw Error('Finish all four corners or clear the crop.');
       if (occlusion.length === 1 && sourceKind === 'photo' && photoTask === 'repeat') throw Error('Mark the second corner of the obstruction.');
-      const extracted = await extractLocally(file, { width, height, colors, mode: sourceKind === "photo" ? "reduce" : mode, corners, photo: sourceKind === "photo" ? photoTask : undefined, occlusion: sourceKind === "photo" && photoTask === "repeat" ? occlusion : undefined, repeatCounts: sourceKind === "photo" && photoTask === "repeat" && manualRepeats ? { across: copiesAcross, down: copiesDown } : undefined });
+      const extracted = await extractLocally(file, { width, height, colors, mode: sourceKind === "photo" ? "reduce" : mode, corners, nativeExact: oneRepeat, photo: sourceKind === "photo" ? photoTask : undefined, occlusion: sourceKind === "photo" && photoTask === "repeat" ? occlusion : undefined, repeatCounts: sourceKind === "photo" && photoTask === "repeat" && manualRepeats ? { across: copiesAcross, down: copiesDown } : undefined });
       const next = oneRepeat ? extractExactRepeat(extracted) : extracted;
       install(next);
       if (oneRepeat || (sourceKind === 'photo' && photoTask === 'repeat')) {
@@ -402,7 +402,7 @@ export default function Studio() {
           {(sourceKind === 'photo' || mode === 'reduce') && <NumberField label="Maximum palette colors" min={2} max={256} value={colors} onChange={setColors} />}
           <button className="primary" disabled={!file || busy || (sourceKind === 'photo' && corners.length !== 4)} onClick={() => extract()}>{busy ? 'Extracting…' : sourceKind === 'photo' ? (photoTask === 'repeat' ? 'Find and extract repeat' : 'Extract fabric patch') : design ? 'Extract a new design' : 'Extract editable design'}</button>
           {file && sourceKind === 'artwork' && <button type="button" disabled={busy || mode !== 'preserve'} onClick={() => extract(true)}>Extract one exact repeat</button>}
-          {file && sourceKind === 'artwork' && <p className="muted">For one repeat, preserve colors and use a flat crop with at least two complete copies. A worn or unevenly lit saree needs the photo workflow.</p>}
+          {file && sourceKind === 'artwork' && <p className="muted">Exact repeat uses the file’s original pixel grid, ignoring the output size fields. Use flat artwork with two visible copies and a straight rectangular crop if needed.</p>}
           <p className="muted">Photos can lose or hide details. Color reduction is an approximation; missing motifs are never silently replaced.</p>
         </section>
         {design && <section><h2>Palette <span>{counts.filter(v => v > 0).length} used</span></h2><div className="palette">{design.palette.map((c, i) => (showAllColors || counts[i] > 0 || i === active) && <button key={i} className={i === active ? 'chosen' : ''} aria-pressed={i === active} style={{ background: hex(c), opacity: counts[i] ? 1 : .45 }} title={`${i} · ${design.names[i]} · ${counts[i]} pixels`} aria-label={`Palette index ${i}`} onClick={() => setActive(i)}>{i === active ? '✓' : ''}</button>)}</div><label className="check"><input type="checkbox" checked={showAllColors} onChange={e => setShowAllColors(e.target.checked)} />Show unused slots</label><label>Index {active} · {counts[active]} pixels<input value={design.names[active]} maxLength={80} onChange={e => { const n = clone(design); n.names[active] = e.target.value; commit(n); }} /></label><label>Display color (keeps index)<input type="color" value={hex(design.palette[active])} onChange={e => { const v = e.target.value; const n = clone(design); n.palette[active] = [1, 3, 5].map(k => parseInt(v.slice(k, k + 2), 16)) as RGB; commit(n); }} /></label><button disabled={design.palette.length >= 256} onClick={() => { const n = clone(design); n.palette.push([255, 255, 255]); n.names.push('New color'); commit(n); setActive(n.palette.length - 1); }}>＋ Add palette slot</button></section>}

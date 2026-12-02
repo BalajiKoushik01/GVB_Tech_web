@@ -75,3 +75,5 @@ Use the optional hosted layer workspace for PSD, masks and text. Keep the layere
 ### Extract only the master tile
 
 On flat, indexed or flat-color artwork, use **Extract one exact repeat** to keep only the smallest straight-tiling block with at least two observed copies in one direction. The test compares palette indices, not display color, so visually identical yarn slots stay distinct on indexed input. For photographed fabric, choose **Find and extract repeat** on a clear rectified patch. Its estimate is reviewable, not an exact reconstruction claim.
+
+Exact extraction uses the original source dot grid, even if a different output size is set for regular extraction. A rectangular crop selects whole pixels; skewed crops are rejected rather than resampled. Import an original 8-bit indexed BMP whenever exact yarn-slot identity matters, since an RGB screenshot cannot distinguish two slots that display the same color.

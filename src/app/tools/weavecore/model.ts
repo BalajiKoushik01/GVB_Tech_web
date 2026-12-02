@@ -290,3 +290,23 @@ export function extractExactRepeat(d: Design): Design {
   };
   return out;
 }
+
+/** Reject resampling for the exact path; a crop only selects whole source pixels. */
+export function nativePixelBounds(sourceWidth: number, sourceHeight: number, corners: number[][]) {
+  let x = 0, y = 0, width = sourceWidth, height = sourceHeight;
+  if (corners.length) {
+    const [a, b, c, d] = corners;
+    if (corners.length !== 4 ||
+        !corners.every(p => p.length === 2 && p.every(Number.isInteger)) ||
+        a[0] !== d[0] || b[0] !== c[0] || a[1] !== b[1] || c[1] !== d[1] ||
+        a[0] >= b[0] || a[1] >= d[1]) {
+      throw Error('Exact repeats require a straight rectangular crop. Clear the corner pins or crop the screenshot to a rectangle first.');
+    }
+    x = a[0]; y = a[1];
+    width = b[0] - x + 1; height = d[1] - y + 1;
+  }
+  if (!sizeOK(width, height) || x < 0 || y < 0 || x + width > sourceWidth || y + height > sourceHeight) {
+    throw Error('Exact repeat requires a source rectangle of up to four million pixels. Crop the artwork without resizing it.');
+  }
+  return { x, y, width, height };
+}

@@ -228,6 +228,8 @@ test('extract exactly one editable repeat from a flat screenshot and export just
   });
   await page.locator('.studio-header input[type=file]').setInputFiles({ name: 'repeat.png', mimeType: 'image/png', buffer: Buffer.from(encoded, 'base64') });
   await expect(page.getByLabel('Output columns')).toHaveValue('10');
+  await page.getByLabel('Output columns').fill('29');
+  await page.getByLabel('Output rows').fill('11');
   await page.getByRole('button',{ name: 'Extract one exact repeat' }).click();
   await expect(page.getByText('One exact repeat extracted.', { exact: false })).toBeVisible();
   await expect(page.getByLabel('Editable indexed design')).toHaveAttribute('width','3');
@@ -238,4 +240,42 @@ test('extract exactly one editable repeat from a flat screenshot and export just
   expect([data.readInt32LE(18),data.readInt32LE(22)]).toEqual([3,2]);
   const start = data.readUInt32LE(10);
   expect([...data.subarray(start,start + 8)]).toEqual([2,0,1,0,0,1,2,0]);
+});
+
+test('designer BMP round trip keeps duplicate-color slot IDs and original dot grid', async ({page}) => {
+  await page.goto('/tools/weavecore');
+  await expect(page.locator('.studio')).toHaveAttribute('data-ready', 'true');
+  const { bmp } = await import('../src/app/tools/weavecore/model');
+  const master = [0, 1, 2, 2, 0, 1];
+  const original = bmp({
+    schema:'weavecore.indexed.v1', width:10, height:7,
+    palette:[[4,12,30],[220,186,90],[220,186,90]], names:['Ground','Zari A','Zari B'],
+    regions:[], provenance:{}, pixels: Uint8Array.from({length:70}, (_, i) => master[(Math.floor(i/10)%2)*3+i%10%3]),
+    report:{used_colors:3,rgb_mae:0,exact_sampled_rgb:true,notes:[]},
+  });
+  const input = page.locator('.studio-header input[type=file]');
+  await input.setInputFiles({name:'designer-source.bmp',mimeType:'image/bmp',buffer:Buffer.from(original)});
+  await expect(page.getByLabel('Output columns')).toHaveValue('10');
+  await page.getByLabel('Output columns').fill('29');
+  await page.getByRole('button',{name:'Extract one exact repeat'}).click();
+  const canvas = page.getByLabel('Editable indexed design');
+  await expect(canvas).toHaveAttribute('width','3');
+  await expect(canvas).toHaveAttribute('height','2');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export indexed BMP',exact:true}).click();
+  const file = await readFile(await (await download).path());
+  const start = file.readUInt32LE(10);
+  expect(file.readUInt16LE(28)).toBe(8);
+  expect(file.subarray(54,1078)).toEqual(Buffer.from(original.subarray(54,1078)));
+  expect([...file.subarray(start,start+8)]).toEqual([2,0,1,0,0,1,2,0]);
+  await input.setInputFiles({name:'designer-tile.bmp',mimeType:'image/bmp',buffer:file});
+  await expect(page.getByLabel('Output columns')).toHaveValue('3');
+  await page.getByRole('button',{name:'Extract a new design'}).click();
+  await expect(page.getByText('Original BMP palette slots and sampled indices preserved.')).toBeVisible();
+  await page.getByRole('button',{name:'Palette index 2',exact:true}).click();
+  await canvas.click({ position:{x:1,y:1} });
+  const next = page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export indexed BMP',exact:true}).click();
+  const edit = await readFile(await (await next).path());
+  expect([...edit.subarray(start,start+8)]).toEqual([2,0,1,0,2,1,2,0]);
 });
