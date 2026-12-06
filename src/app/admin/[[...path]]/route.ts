@@ -17,7 +17,7 @@ const safeHeaders = {
  "Cache-Control": "private, no-store",
  "X-Robots-Tag": "noindex, nofollow",
  "X-Content-Type-Options": "nosniff",
- "Referrer-Policy": "no-referrer",
+ "Referrer-Policy": "same-origin",
 };
 function fail(status:number, message:string) {
  return new Response(message, {status, headers:{...safeHeaders,"Content-Type":"text/plain; charset=utf-8"}});
@@ -41,7 +41,15 @@ async function relay(request:NextRequest) {
   return fail(403, "Use the official GVB Tech website to sign in.");
  }
  const unsafe = !["GET","HEAD"].includes(request.method);
- if (unsafe && (request.headers.get("origin") !== domain || request.headers.get("sec-fetch-site")==="cross-site"))
+ const origin = request.headers.get("origin");
+ const fetchSite = request.headers.get("sec-fetch-site");
+ const referrer = request.headers.get("referer");
+ let trustedReferrer = false;
+ try { trustedReferrer = !!referrer && new URL(referrer).origin === domain; } catch {}
+ // A same-origin form can send an absent or null Origin under strict referrer policies.
+ // Never accept an explicitly different origin or cross-site fetch metadata.
+ const sameOrigin = origin === domain || ((!origin || origin === "null") && (fetchSite === "same-origin" || trustedReferrer));
+ if (unsafe && (!sameOrigin || fetchSite === "cross-site"))
   return fail(403,"Cross-site request denied.");
  const site = process.env.GVB_FINANCE_SITE_URL;
  const token = process.env.GVB_FINANCE_SITE_AUTH;
