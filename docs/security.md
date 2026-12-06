@@ -4,6 +4,8 @@ This document describes controls visible in the repository and the work required
 
 ## In the codebase
 
+- Private finance gateway enforces a script policy without inline scripts, request-size caps, authenticated API and file access, strict browser origin validation and no caching. Signed invoice PDFs and signature assets are private, not in the public repository.
+- Public chat/contact have bounded per-instance throttling, cross-site request rejection, and 429 responses. This is not a distributed rate limiter.
 - Strict Zod validation for both public POST endpoints.
 - JSON-only requests with a streamed 12 KB request-size cap and browser-Origin comparison.
 - Request and response caching disabled for chat/contact, with appropriate error statuses.

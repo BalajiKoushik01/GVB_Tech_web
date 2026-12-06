@@ -2,6 +2,7 @@ import { MongoClient } from "mongodb";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { readJsonRequest } from "@/lib/request-json";
+import {allowPublicRequest,rateLimitResponse} from "@/lib/public-rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,8 @@ function json(body: unknown, status = 200) {
 }
 
 export async function POST(request: Request) {
+  if(request.headers.get("sec-fetch-site")==="cross-site")return json({error:"Cross-site request denied."},403);
+  if(!allowPublicRequest(request,"contact"))return rateLimitResponse();
   try {
     const body = await readJsonRequest(request);
     if (!body.ok) return json({ error: body.error }, body.status);
