@@ -1,5 +1,59 @@
 export const articles = [
 {
+  "slug": "how-to-read-an-indian-market-update",
+  "title": "How to read an Indian market update in five minutes",
+  "category": "Analytics",
+  "sections": [
+    [
+      "Start with the close, not the headline",
+      "A headline may tell you that the Sensex gained several hundred points without telling you when the figure was recorded or how large it was in percentage terms. First check the trading-session date, whether the figure is an intraday snapshot or a final close, and the percentage change from the previous session. This gives you a consistent basis for comparing different days."
+    ],
+    [
+      "Look beyond the two headline indices",
+      "A positive Nifty 50 or Sensex does not necessarily mean most listed companies gained. These benchmarks reflect the weighted performance of their constituent companies. Compare their direction with broader-market indices and, when available, the number of shares that rose or fell. A handful of heavily weighted companies can have an outsized effect on a benchmark."
+    ],
+    [
+      "Ask where the movement came from",
+      "Look at which sectors contributed to the change and which moved in the opposite direction. If banking shares are strong while technology shares are weak, a single index figure hides both stories. When a news report discusses a company-specific development, distinguish a confirmed disclosure from commentary about why its share price moved."
+    ],
+    [
+      "Separate evidence from explanation",
+      "An interest-rate announcement, changes in crude prices or foreign institutional flows may provide important context. But a market movement and an event occurring on the same day do not by themselves establish causation. Look for the original announcement, the timing of the event and independent reporting before accepting an explanation. Mark provisional flow figures as provisional."
+    ],
+    [
+      "Build a short reading routine",
+      "Spend the first minute on benchmark closes, the next on sectors and market breadth, and the remaining time on the two or three developments that materially changed the day's discussion. GVB Markets provides dated closing reports with links to underlying sources. Use each report as a starting point for understanding events, not as a trading signal or a substitute for independent research."
+    ]
+  ]
+},
+{
+  "slug": "what-does-automating-a-workflow-actually-save",
+  "title": "What does automating a workflow actually save?",
+  "category": "Automation",
+  "sections": [
+    [
+      "Put one repetitive task under the microscope",
+      "Suppose four people spend three hours each week preparing the same operational report. Before discussing software or artificial intelligence, observe the task and write down the steps, including waiting time, manual corrections and approvals. Separate the time spent doing useful judgement from the time spent moving information between systems."
+    ],
+    [
+      "A worked example",
+      "Using 48 working weeks, the task requires 4 × 3 × 48 = 576 staff-hours annually. Suppose a pilot could recover half that time. This would free 288 hours, or an illustrative capacity value of ₹115,200 at a fully loaded hourly cost of ₹400. If implementation costs ₹60,000 and ongoing support ₹20,000 per year, the first-year value after these entered costs would be ₹35,200. These are assumptions, not a promise of savings."
+    ],
+    [
+      "The distinction between capacity and cash",
+      "Freed staff time has value only if the organisation can put it to use. A team may process more orders, reduce overtime, improve response times or take on previously neglected work. But if nothing changes apart from the staff having more available time, the calculated capacity value is not the same as money appearing in the bank account."
+    ],
+    [
+      "Test the inconvenient cases",
+      "Try the proposed workflow with missing information, inconsistent documents, duplicate records and temporary connection failures. Include the time spent reviewing exceptions and maintaining the system when estimating net benefit. A fast demonstration that works only with perfect data can make an automation look more attractive than it will be in daily use."
+    ],
+    [
+      "Compare scenarios before choosing a solution",
+      "The free Workflow Calculator in GVB Tech's Tools section lets you adjust team size, hours, hourly cost, assumed time reduction and implementation expenses. Start with conservative assumptions, compare the result against actual observations and test a small pilot. Decide whether to expand based on measurable improvements rather than the most optimistic scenario."
+    ]
+  ]
+},
+{
   "slug": "invoice-automation-that-keeps-finance-in-control",
   "title": "Invoice automation that keeps finance in control",
   "category": "Automation",
