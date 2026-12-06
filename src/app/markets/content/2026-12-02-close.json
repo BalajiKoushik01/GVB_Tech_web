@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-02-close",
+  "date": "2026-12-02",
+  "publishedAt": "2026-12-06T17:59:13+05:30",
+  "category": "Closing bell",
+  "title": "Sensex loses 852 points as December's pullback deepens",
+  "summary": "Technology and consumer shares contributed to a second consecutive decline, leaving the Nifty 50 at 25,670.",
+  "sections": [
+    {
+      "heading": "A second session of losses",
+      "body": "Wednesday ended with the Sensex at 83,630.69, down 1.01%, and the Nifty 50 at 25,670.00, down 0.86%, according to Moneycontrol. The losses extended Tuesday's reversal of November's strong finish."
+    },
+    {
+      "heading": "Selling reaches across industries",
+      "body": "Business Standard reported widespread sectoral losses, with IT and consumer staples among the weaker groups. Reuters cited higher crude prices and US bond yields as background to profit-taking. Higher global yields can change the relative attraction of emerging-market assets, but no single factor explains all the price movements."
+    },
+    {
+      "heading": "Currency pressure adds to the backdrop",
+      "body": "Moneycontrol reported a rupee close of 92.98 per US dollar against 92.50 the previous day. A weaker currency combined with expensive oil can increase uncertainty for import-dependent businesses. The RBI's decision was still two days away."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/news/business/markets/taking-stock-bears-tighten-grip-for-second-day-sensex-plunges-852-pts-nifty-below-25-700-14093852.html"
+    },
+    {
+      "name": "Business Standard",
+      "url": "https://www.business-standard.com/markets/news/stock-market-live-december-2-nse-bse-sensex-today-nifty50-gift-nifty-warren-buffett-rbi-mpc-meet-126120200093_1.html"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/india/indian-shares-set-muted-start-higher-crude-us-yields-weigh-2026-12-02/"
+    }
+  ]
+}

@@ -1,5 +1,86 @@
 export const articles = [
 {
+  "slug": "invoice-automation-that-keeps-finance-in-control",
+  "title": "Invoice automation that keeps finance in control",
+  "category": "Automation",
+  "sections": [
+    [
+      "Start with the evidence, not the PDF",
+      "A small business often receives the information for an invoice in a message, a contract, a photograph or a voice note. The document is the last step, not the first. A reliable workflow begins by connecting the customer's identity, agreed scope, billing period, amount and applicable tax treatment to the evidence behind each field. The original receipt or instruction should remain available to the people authorised to check it."
+    ],
+    [
+      "Separate extraction from approval",
+      "Optical character recognition can read a photographed document, while speech recognition can turn an instruction into text. Neither should have authority to issue an invoice. Present the extracted fields in an editable draft and flag missing or ambiguous values. A system that asks a short question about an uncertain amount is more useful than one that confidently enters a wrong figure."
+    ],
+    [
+      "Keep numbering and calculations deterministic",
+      "Use application logic for totals, rounding, currency and invoice numbering rather than letting a language model invent the result. Check for duplicate reference numbers or repeated uploads. Keep draft and issued states distinct, and require a deliberate confirmation before any document is sent to a customer. Local tax and retention requirements still need to be verified for the particular business."
+    ],
+    [
+      "Preserve a record of what changed",
+      "An editable draft is useful, but changing an issued document should not silently remove its history. Record who made an important alteration and when. Restrict access to originals, approvals and signing credentials. Provide a recovery route for mistaken drafts without making it possible for unauthorised users to destroy important records."
+    ],
+    [
+      "Test the workflow against ordinary work",
+      "Try a clean email, a blurred receipt, two different prices in the same conversation, and a duplicate invoice request. Measure draft preparation time, correction rate and whether reviewers can locate the underlying evidence. The useful outcome is fewer unnecessary steps with greater confidence in the numbers, not simply a faster PDF generator."
+    ]
+  ]
+},
+{
+  "slug": "finding-inventory-with-a-photo",
+  "title": "Finding inventory with a photo: what image search needs to get right",
+  "category": "Applied AI",
+  "sections": [
+    [
+      "The search problem starts in the stockroom",
+      "Imagine a textile wholesaler receiving shipments of visually similar products. A customer later sends a photo of one design, but the team has to open several cartons to find the matching item. Instead of treating this as a generic image classification problem, the useful starting point is the inventory identifier: which item, in which carton, and in what available quantity?"
+    ],
+    [
+      "Design variation is not identification error",
+      "A product's appearance can change with lighting, camera angle, folds and background. Conversely, two designs may share the same colours but differ in the border or small repeated motif. Separate the visual description of a product from its colour variant and its physical stock record. Test matching on genuine examples that include both difficult photographs and near-duplicate items."
+    ],
+    [
+      "Return candidates when the evidence is weak",
+      "A visual embedding can help retrieve similar photographs, but similarity is not proof that two items are identical. Return a ranked set of plausible records, surface the features or regions that support the match, and allow an operator to confirm the result. A well-designed not-found state prevents a weak match from sending someone to the wrong carton."
+    ],
+    [
+      "Make stock records independently reliable",
+      "Store the image, stock identifier, carton identifier, variant and quantity as separate attributes. Record arrivals and removals as stock events, and make batch import an explicit operation with validation for repeated images or identifiers. The search layer should read this inventory state, not become the sole source of inventory truth."
+    ],
+    [
+      "Measure the cost of a wrong match",
+      "A useful pilot measures not only matching accuracy but search time and how often someone must open the wrong box. Include deliberately confusing products in the test set. If the tool confidently matches the wrong variant, changing the threshold or asking for another photograph may be more valuable than adding a more complicated model."
+    ]
+  ]
+},
+{
+  "slug": "offline-data-preparation-for-computer-vision",
+  "title": "Preparing image and video datasets offline: quality before volume",
+  "category": "Engineering",
+  "sections": [
+    [
+      "Agree on the delivery specification first",
+      "Before processing a large collection of images or videos, establish what the buyer or model developer needs: accepted formats, resolution, labelling classes, annotation format, permitted transformations and minimum quality requirements. Define the handling of uncertain examples as well. Processing a large batch before resolving these questions can multiply rework."
+    ],
+    [
+      "Keep originals and derivatives separate",
+      "A reproducible pipeline assigns an identifier to each original file and records its provenance. Resized images, extracted video frames and cleaned copies should be derivatives rather than replacements. A manifest can record dimensions, checksums, processing status and reasons for rejection, allowing a reviewer to trace a delivered file to its source."
+    ],
+    [
+      "Review labels before scaling annotation",
+      "Write clear instructions and annotate a small representative batch first. Include ambiguous boundaries and difficult conditions. Review disagreements between annotators and improve the instructions before scaling. Quality control should catch missing labels, inconsistent class names and misplaced geometry rather than relying on a single percentage score."
+    ],
+    [
+      "Avoid leakage when splitting the data",
+      "Images taken from the same video or closely related photographs may reveal almost identical information. Keep related examples together when separating training, validation and test datasets. Otherwise, reported performance may reflect familiarity with repeated scenes rather than the model's ability to handle unseen examples."
+    ],
+    [
+      "Treat offline deployment as an engineering requirement",
+      "An offline system should not need a network connection for basic ingestion, labelling, review and export. Plan local storage capacity, backups, access control and recovery from interrupted jobs. Test a small batch from receipt to final export, then use the measured processing time and review effort to estimate realistic throughput."
+    ]
+  ]
+},
+{
 slug:"automation-that-actually-saves-time",
 title:"Automation that actually saves time: start with the workflow, not the tool",
 category:"Automation",

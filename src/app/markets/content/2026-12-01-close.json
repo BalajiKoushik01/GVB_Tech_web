@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-01-close",
+  "date": "2026-12-01",
+  "publishedAt": "2026-12-06T17:59:13+05:30",
+  "category": "Closing bell",
+  "title": "Auto and real estate shares weigh on the first session of December",
+  "summary": "Indian benchmarks gave up part of Monday's gains as attention turned to borrowing costs and the forthcoming RBI decision.",
+  "sections": [
+    {
+      "heading": "Part of the month-end rally unwinds",
+      "body": "The Sensex settled at 84,483.08, down 0.63%, and the Nifty 50 at 25,893.25, down 0.98%. Upstox attributed the session's weakness in part to profit-taking after November's rally and losses among vehicle manufacturers."
+    },
+    {
+      "heading": "Rate-sensitive industries under pressure",
+      "body": "Business Standard reported declines of more than 1% in both auto and real estate indices. Borrowing costs can affect affordability for some buyers as well as companies' funding expenses, making these industries particularly relevant around monetary policy announcements."
+    },
+    {
+      "heading": "The rupee loses ground",
+      "body": "Moneycontrol reported that the rupee finished at 92.50 against the US dollar after giving up early gains. On Tuesday, the December monetary-policy outcome was still unknown. The session captured uncertainty around the decision, not its actual consequences."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Business Standard",
+      "url": "https://www.business-standard.com/markets/news/stock-market-live-december-1-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126120100091_1.html"
+    },
+    {
+      "name": "Upstox",
+      "url": "https://upstox.com/news/market-news/stocks/market-wrap-dec-1-sensex-falls-538-pts-nifty-50-ends-below-25-900-as-auto-stocks-drag-bajaj-auto-top-loser/article-204264/"
+    },
+    {
+      "name": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/news/business/markets/taking-stock-nifty-slips-below-25-900-sensex-sheds-538-points-auto-stocks-drag-smallcaps-shine-14092909.html"
+    }
+  ]
+}

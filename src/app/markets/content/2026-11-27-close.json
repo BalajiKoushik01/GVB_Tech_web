@@ -1,0 +1,36 @@
+{
+  "slug": "2026-11-27-close",
+  "date": "2026-11-27",
+  "publishedAt": "2026-12-06T17:59:13+05:30",
+  "category": "Closing bell",
+  "title": "IT and financial shares drag Nifty lower at the end of the week",
+  "summary": "Friday's decline reversed the previous two sessions' gains, with the Nifty at 25,607.20 and the Sensex ending nearly 1,000 points lower.",
+  "sections": [
+    {
+      "heading": "Selling accelerates late in the day",
+      "body": "The Nifty 50 finished 1.07% lower at 25,607.20, while the Sensex slipped 1.17% to 83,339.26. ET Now and Moneycontrol both reported these closing levels. Selling intensified in the final hours, leaving the benchmarks near their session lows."
+    },
+    {
+      "heading": "Crude and currency in focus",
+      "body": "Moneycontrol reported weakness in technology, property and financial shares against a backdrop of rising crude prices and a weaker rupee. These conditions matter to Indian companies exposed to dollar-priced imports, although the day's losses cannot be assigned to a single cause."
+    },
+    {
+      "heading": "Sector divergence",
+      "body": "Metal shares were relatively resilient: Pokharna Research reported a 1.40% gain in Nifty Metal. The contrast with IT shares shows why a benchmark's direction should not be interpreted as a uniform move across all listed companies."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Moneycontrol",
+      "url": "https://www.moneycontrol.com/news/business/markets/taking-stock-market-snaps-4-week-rally-nifty-below-25-650-sensex-sheds-989-pts-14090358.html"
+    },
+    {
+      "name": "ET Now",
+      "url": "https://www.etnownews.com/markets/stock-market-closing-today-nov-27-sensex-tumbles-989-points-to-end-at-83339-nifty-loses-277-points-to-close-at-25607-article-156575148/amp"
+    },
+    {
+      "name": "Pokharna Research",
+      "url": "https://pokharnaresearch.in/daily-reports/stock-market-today-27-november-2026/"
+    }
+  ]
+}

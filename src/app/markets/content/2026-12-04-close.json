@@ -1,0 +1,44 @@
+{
+  "slug": "2026-12-04-close",
+  "date": "2026-12-04",
+  "publishedAt": "2026-12-06T17:59:13+05:30",
+  "category": "Closing bell",
+  "title": "Banks and IT lead a recovery as RBI raises the repo rate to 6%",
+  "summary": "The Sensex gained 429.57 points on Friday following a half-percentage-point increase in the policy rate. Nifty's advance was more modest and smaller-company indices lagged.",
+  "sections": [
+    {
+      "heading": "Benchmarks rebound after three losing sessions",
+      "body": "Friday's Sensex close was 83,796.94, up 0.52%, while the Nifty 50 finished at 25,698.90, up 0.20%. Upstox and NDTV Profit independently reported these figures. The Nifty Midcap 100 and Smallcap 100 finished marginally lower, showing the recovery was not universal."
+    },
+    {
+      "heading": "RBI tightens monetary policy",
+      "body": "The Reserve Bank of India's resolution on 4 December raised the repo rate by 50 basis points, from 5.50% to 6%. The committee retained a calibrated tightening stance and set the standing deposit facility rate at 5.75% and marginal standing facility rate at 6.25%. Policy rates can influence loan pricing and business funding costs over time, with transmission varying by lender and contract."
+    },
+    {
+      "heading": "Large financial and technology names outperform",
+      "body": "NDTV Profit reported strong performances from HCL Technologies, Axis Bank and Kotak Mahindra Bank among Sensex constituents. Trent and Bajaj Finance were among the weaker names. The divergence shows that the benchmark recovery did not extend to every rate-sensitive business."
+    },
+    {
+      "heading": "Domestic buying offsets foreign selling",
+      "body": "Financial Express reported net foreign institutional selling of roughly ₹456 crore and net domestic institutional purchases of approximately ₹743 crore. These are reported session flows and should be treated as provisional. The combination of higher headline indices and softer smaller-company indices is more informative than assuming every share rose following the policy announcement."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reserve Bank of India — MPC resolution",
+      "url": "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx/BS_PressReleaseDisplay.aspx?prid=64116"
+    },
+    {
+      "name": "Upstox — closing report",
+      "url": "https://upstox.com/news/market-news/stocks/market-wrap-dec-4-sensex-rises-430-pts-nifty-50-near-25-700-as-bank-stocks-rally-hcl-tech-axis-bank-lead-gains/article-204507/"
+    },
+    {
+      "name": "NDTV Profit",
+      "url": "https://www.ndtvprofit.com/markets/stock-market-live-blog-sensex-today-nifty50-gift-nifty-live-updates-today-rbi-mpc-policy-rate-hike-inflation-projections-stocks-sectors-to-watch-gdp-d-12415042/"
+    },
+    {
+      "name": "Financial Express — institutional flows",
+      "url": "https://www.financialexpress.com/market/fiis-net-sell-rs-456-crore-diis-pump-in-rs-743-crore-on-december-4-4401832/"
+    }
+  ]
+}

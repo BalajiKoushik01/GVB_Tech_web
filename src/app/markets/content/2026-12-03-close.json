@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-03-close",
+  "date": "2026-12-03",
+  "publishedAt": "2026-12-06T17:59:13+05:30",
+  "category": "Closing bell",
+  "title": "Banks remain under pressure ahead of the RBI announcement",
+  "summary": "A recovery from the day's lows limited Thursday's losses, but the benchmarks still recorded a third successive decline.",
+  "sections": [
+    {
+      "heading": "A smaller fall after two difficult sessions",
+      "body": "The Nifty 50 ended at 25,648.50, down 0.08%, and the Sensex at 83,367.37, down 0.31%, according to the IANS report published by The Hawk. Both finished below Wednesday's levels despite recovering from deeper intraday losses."
+    },
+    {
+      "heading": "Healthcare holds up",
+      "body": "The Economic Times reported weakness across banking, technology, metal and auto shares. Healthcare and pharmaceutical names fared better, with Max Healthcare and Apollo Hospitals among stronger Nifty constituents. Public-sector banks were among the weaker groups."
+    },
+    {
+      "heading": "Awaiting policy",
+      "body": "The day's market commentary centred on the scheduled Friday monetary policy announcement. The split between healthcare and banks revealed a selective market, not uniform selling. These closing prices were recorded before the new policy rate was known."
+    }
+  ],
+  "sources": [
+    {
+      "name": "The Hawk / IANS",
+      "url": "https://www.thehawk.in/share-market-today/2026-12-03"
+    },
+    {
+      "name": "Economic Times — closing report",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-sensex-ends-263-pts-lower-nifty-below-25700-as-banks-it-metals-drag-ahead-of-rbi-mpc-outcome/articleshow/136413233.cms"
+    },
+    {
+      "name": "Economic Times — company moves",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/market-wrap-max-healthcare-apollo-hospital-grasim-inds-hdfc-life-top-gainers-and-losers-on-nifty-and-sensex-on-thursday/articleshow/136419191.cms"
+    }
+  ]
+}
