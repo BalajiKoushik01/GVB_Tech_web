@@ -27,6 +27,9 @@ test('visitors can open the trial, edit a sample and export indexed artwork', as
 
 test('saree photo mode requires a fabric selection and extracts a smaller repeat', async ({ page }) => {
   await page.goto('/tools/weavecore');
+  // Wait for React hydration before dispatching a file-input change.
+  await page.getByRole('button', { name: 'Try the sample design' }).click();
+  await expect(page.getByLabel('Editable indexed design')).toBeVisible();
   const encoded = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 96;
