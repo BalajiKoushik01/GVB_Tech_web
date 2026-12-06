@@ -8,13 +8,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import React, { useState } from "react";
+import { reportWebsiteAction } from "@/components/analytics/WebsiteEngagement";
 
 const schema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
-    email: z.string().email("Invalid email address"),
-    phone: z.string().optional(),
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(120,"Name is too long"),
+    email: z.string().trim().email("Invalid email address").max(254,"Email is too long"),
+    phone: z.string().max(30,"Phone is too long").optional(),
     service: z.string().min(1, "Please select a service"),
-    message: z.string().min(10, "Message must be at least 10 characters"),
+    message: z.string().trim().min(10, "Message must be at least 10 characters").max(5000,"Message is too long"),
     website: z.string().max(0).optional(),
 });
 
@@ -43,13 +44,16 @@ export default function ContactPage() {
             });
 
             if (response.ok) {
-                setSuccessMessage("Your enquiry was received. Thank you for outlining the work; we will review what you shared.");
+                const result = await response.json();
+                if (!result.success || typeof result.reference !== "string") throw new Error("No receipt received");
+                setSuccessMessage("Your enquiry was received. Reference: " + result.reference + ". We will review what you shared.");
+                reportWebsiteAction("enquiry_submitted");
                 reset();
             } else {
                 throw new Error("Failed to submit");
             }
         } catch (error) {
-            console.error("Submission error:", error);
+            console.error("Submission failed", error instanceof Error ? error.name : "unknown");
             // Fallback to WhatsApp if DB fails
             const text = `Hello GVB Tech Solutions,\n\nI am ${data.name}.\nEmail: ${data.email}\n${data.phone ? `Phone: ${data.phone}` : ''}\nInterested Service: ${data.service}\n\nMessage:\n${data.message}`;
             const encodedText = encodeURIComponent(text);
@@ -115,7 +119,7 @@ export default function ContactPage() {
 
                             {submissionError && <div role="alert" className="mb-5 text-amber-200 border border-amber-400/30 rounded-md p-4"><p>{submissionError}</p>{fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="inline-flex mt-3 text-white underline underline-offset-4">Open WhatsApp with your draft (optional)</a>}<a href="mailto:info@gvbtech.in" className="inline-flex mt-3 ml-4 text-white underline underline-offset-4">Email us directly</a></div>}
                             {successMessage ? (
-                                <div className="p-6 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-600 dark:text-green-400 font-medium text-lg text-center">
+                                <div role="status" className="p-6 bg-green-500/10 border border-green-500/20 rounded-2xl text-green-600 dark:text-green-400 font-medium text-lg text-center">
                                     {successMessage}
                                 </div>
                             ) : (
@@ -126,6 +130,7 @@ export default function ContactPage() {
                                             <label htmlFor="name" className="text-[10px] font-black text-white/40 uppercase tracking-widest block">Full Name *</label>
                                             <input
                                                 id="name"
+                                                maxLength={120} autoComplete="name"
                                                 {...register("name")}
                                                 className={`w-full bg-white/5 backdrop-blur-md border ${errors.name ? 'border-red-500' : 'border-white/10'} shadow-inner rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-gvb-cyan/50 focus:bg-white/8 transition-all`}
                                                 placeholder="Enter full name"
@@ -136,6 +141,7 @@ export default function ContactPage() {
                                             <label htmlFor="email" className="text-[10px] font-black text-white/40 uppercase tracking-widest block">Email Address *</label>
                                             <input
                                                 id="email"
+                                                maxLength={254} autoComplete="email"
                                                 {...register("email")}
                                                 type="email"
                                                 className={`w-full bg-white/5 backdrop-blur-md border ${errors.email ? 'border-red-500' : 'border-white/10'} shadow-inner rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-gvb-cyan/50 focus:bg-white/8 transition-all`}
@@ -150,6 +156,7 @@ export default function ContactPage() {
                                             <label htmlFor="phone" className="text-[10px] font-black text-white/40 uppercase tracking-widest block">Phone Number</label>
                                             <input
                                                 id="phone"
+                                                type="tel" maxLength={30} autoComplete="tel"
                                                 {...register("phone")}
                                                 className="w-full bg-white/5 backdrop-blur-md border border-white/10 shadow-inner rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-gvb-cyan/50 focus:bg-white/8 transition-all"
                                                 placeholder="Enter phone number"
@@ -176,6 +183,7 @@ export default function ContactPage() {
                                         <label htmlFor="message" className="text-[10px] font-black text-white/40 uppercase tracking-widest block">Your Message *</label>
                                         <textarea
                                             id="message"
+                                            maxLength={5000}
                                             {...register("message")}
                                             rows={5}
                                             className={`w-full bg-white/5 backdrop-blur-md border ${errors.message ? 'border-red-500' : 'border-white/10'} shadow-inner rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-gvb-cyan/50 focus:bg-white/8 transition-all resize-none`}

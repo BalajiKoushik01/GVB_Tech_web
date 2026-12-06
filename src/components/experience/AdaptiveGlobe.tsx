@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { reportWebsiteAction } from "@/components/analytics/WebsiteEngagement";
 import { ArrowRight, ArrowUpRight, Check, Clipboard, Mail, RotateCcw } from "lucide-react";
 
 const needs = [
@@ -51,7 +52,7 @@ export function AdaptiveGlobe(){
   const mailto=`mailto:info@gvbtech.in?subject=${encodeURIComponent("Project enquiry — "+item.solution)}&body=${encodeURIComponent(brief)}`;
 
   async function copyBrief(){
-    try {await navigator.clipboard.writeText(brief);setCopied(true);}
+    try {await navigator.clipboard.writeText(brief);setCopied(true);reportWebsiteAction("guide_copy");}
     catch {setCopied(false);}
   }
   return <section className="gvb-guide" aria-label="Find a starting point for your business project">
@@ -59,7 +60,7 @@ export function AdaptiveGlobe(){
     <h2>What would you like to improve?</h2>
     <p className="gvb-guide-subtitle">Choose the problem that sounds most familiar. We’ll suggest a sensible place to begin.</p>
     <div className="gvb-guide-options" role="group" aria-label="Select a business challenge">
-      {needs.map((need,index)=><button key={need.id} type="button" className={`gvb-guide-option ${index===chosen?"is-selected":""}`} aria-pressed={chosen===index} onClick={()=>{setChosen(index);setCopied(false);}}>
+      {needs.map((need,index)=><button key={need.id} type="button" data-gvb-action="guide_choice" className={`gvb-guide-option ${index===chosen?"is-selected":""}`} aria-pressed={chosen===index} onClick={()=>{setChosen(index);setCopied(false);}}>
         <span className="gvb-guide-option-num">0{index+1}</span><span>{need.label}</span><ArrowUpRight size={16} aria-hidden="true"/>
       </button>)}
     </div>
@@ -73,9 +74,9 @@ export function AdaptiveGlobe(){
       <label htmlFor="gvb-goal">A sentence about your challenge <span>(optional)</span></label>
       <textarea id="gvb-goal" value={goal} onChange={e=>{setGoal(e.target.value);setCopied(false);}} maxLength={360} rows={2} placeholder="For example: Our team spends two days every week reconciling customer records."/>
       <div className="gvb-guide-buttons">
-        <a href={mailto} className="gvb-guide-primary"><Mail size={16}/> Email this project brief <ArrowRight size={16}/></a>
+        <a href={mailto} data-gvb-action="guide_email" className="gvb-guide-primary"><Mail size={16}/> Email this project brief <ArrowRight size={16}/></a>
         <button type="button" className="gvb-guide-secondary" onClick={copyBrief}><Clipboard size={16}/>{copied?"Copied":"Copy brief"}</button>
-        <button type="button" className="gvb-guide-reset" onClick={()=>{setChosen(0);setGoal("");setCopied(false);}} aria-label="Reset project guide"><RotateCcw size={16}/></button>
+        <button type="button" className="gvb-guide-reset" data-gvb-action="guide_reset" onClick={()=>{setChosen(0);setGoal("");setCopied(false);}} aria-label="Reset project guide"><RotateCcw size={16}/></button>
       </div>
       <small>No estimates or client information are generated here. The brief is prepared on your device.</small>
     </div>

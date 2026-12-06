@@ -27,10 +27,10 @@ export function InsightsExplorer() {
       <label className="gvb-insights-search">
         <Search size={18} aria-hidden="true" />
         <span className="sr-only">Search articles</span>
-        <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search by question or topic" />
+        <input type="search" data-gvb-action="journal_search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search by question or topic" />
       </label>
       <div className="gvb-insights-filters" role="group" aria-label="Filter articles by topic">
-        {categories.map(item=><button key={item} className={item===category?"is-active":""} type="button" aria-pressed={item===category} onClick={()=>setCategory(item)}>{item}</button>)}
+        {categories.map(item=><button data-gvb-action="journal_filter" key={item} className={item===category?"is-active":""} type="button" aria-pressed={item===category} onClick={()=>setCategory(item)}>{item}</button>)}
       </div>
     </div>
     <p className="gvb-insights-count" role="status">{filtered.length} {filtered.length===1?"article":"articles"} {query.trim()||category!=="All"?"matching your selection":"in the journal"}</p>
