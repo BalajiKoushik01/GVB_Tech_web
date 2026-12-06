@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 import { InsightsExplorer } from "@/components/content/InsightsExplorer";
 
 export const metadata:Metadata={
-  title:"Insights | GVB Tech Solutions",
+  title:"Journal & Insights",
   description:"Practical explanations of automation, AI evaluation, operational dashboards and reliable software, with decisions and limitations made clear."
 };
 
