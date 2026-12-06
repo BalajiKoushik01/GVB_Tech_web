@@ -61,6 +61,10 @@ async function relay(request:NextRequest) {
   if(siteOrigin.protocol!=="https:" || siteOrigin.pathname!=="/" || siteOrigin.search || siteOrigin.hash)throw new Error();
  } catch {return fail(503,"Private finance service configuration is invalid.");}
  const path = url.pathname.slice(prefix.length) || "/";
+ // Shortcut to the existing authenticated finance workspace; no data is exposed here.
+ if(path==="/finance/reimbursements" && !unsafe) {
+  return new Response(null,{status:307,headers:{...safeHeaders,Location:"/admin/finance#reimbursements"}});
+ }
  // Do not implement a general-purpose proxy or forward arbitrary paths.
  const valid = ["/","/login","/logout","/finance","/finance/","/finance/static/style.css","/finance/static/app.js","/finance/static/document-tools.js"].includes(path) || /^\/finance\/api\/[a-z0-9_\-/]+$/i.test(path);
  const asset = path.startsWith("/finance/") ? path.slice("/finance".length) : "";
