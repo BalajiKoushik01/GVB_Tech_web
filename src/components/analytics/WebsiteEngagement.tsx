@@ -73,12 +73,22 @@ function startTracker(visitorId:string):Tracker{
  function domAction(e:Event){
   const target=e.target;if(!(target instanceof Element))return;
   const action=target.closest("[data-gvb-action]")?.getAttribute("data-gvb-action");
+  if(e.type==="click"){
+   const link=target.closest("a[href]");
+   if(link instanceof HTMLAnchorElement){
+    const url=new URL(link.href,location.origin);
+    if(url.origin===location.origin&&url.pathname==="/contact")recordAction("contact_cta",false);
+    else if(url.protocol==="mailto:")recordAction("email_click",false);
+    else if(url.protocol==="tel:")recordAction("phone_click",false);
+    else if(url.protocol==="https:"&&url.hostname==="wa.me")recordAction("whatsapp_click",false);
+   }
+  }
   if(!isAction(action))return;
   if(e.type==="click"&&(target.closest("button,a")))recordAction(action,false);
   else if(e.type==="input"&&(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement))recordAction(action,true);
   else if(e.type==="change"&&target instanceof HTMLSelectElement)recordAction(action,false);
  }
- function customAction(e:Event){const name=(e as CustomEvent<unknown>).detail;if(isAction(name))recordAction(name,false);}
+ function customAction(e:Event){const name=(e as CustomEvent<unknown>).detail;if(isAction(name)){recordAction(name,false);if(name==="enquiry_submitted")snapshot();}}
  function visibility(){tick();if(document.visibilityState==="hidden")snapshot();else {lastActivity=performance.now();wasActive=document.hasFocus();}}
  function leave(){tick();snapshot();}
  function focus(){tick();lastActivity=performance.now();wasActive=document.visibilityState==="visible"&&document.hasFocus();}

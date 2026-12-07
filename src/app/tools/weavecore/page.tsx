@@ -1,11 +1,7 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/seo";
 import Studio from './Studio';
 
-export const metadata: Metadata = {
-  title: 'Try WeaveCore',
-  description: 'Edit indexed saree artwork, reuse motifs and export an 8-bit BMP with the WeaveCore browser trial.',
-  alternates: { canonical: '/tools/weavecore' },
-};
+export const metadata=pageMetadata("/tools/weavecore","Free WeaveCore Saree Design & Indexed BMP Editor","Try WeaveCore in your browser. Edit silk saree artwork, inspect repeats, refine indexed colours and export 8-bit BMP designs.");
 
 export default function WeaveCoreTrial() {
   return (

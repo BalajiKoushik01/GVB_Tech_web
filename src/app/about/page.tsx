@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Mail, MapPin } from "lucide-react";
-export const metadata: Metadata = { title: "About | GVB Tech Solutions", description: "How GVB Tech Solutions approaches software, automation, applied AI and analytics work, and what you can expect from a project." };
+export const metadata=pageMetadata("/about","About Our Software & Automation Consultancy","Meet GVB Tech Solutions in Madanapalle, Andhra Pradesh, India. Learn how we approach custom software, workflow automation, AI and analytics.");
 const process = [
  {n:"01",name:"Understand the problem",what:"Talk to the people doing the work. Map the tasks, the information they need and what currently goes wrong.",result:"An agreed problem statement and measures that matter."},
  {n:"02",name:"Decide what to build",what:"Compare workable options. Define the users, dependencies and the smallest useful scope before adding complexity.",result:"Priorities, trade-offs and a reviewable plan."},

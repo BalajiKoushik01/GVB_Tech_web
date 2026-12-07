@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Newspaper, Clock3, Archive } from "lucide-react";
 import { getMarketArticles, formatMarketDate } from "./articles";
@@ -6,11 +6,7 @@ import { MarketArchive } from "./MarketArchive";
 import { toArchiveItem } from "./archive-search";
 import "./markets.css";
 
-export const metadata:Metadata={
-  title:"GVB Markets — Indian Market News",
-  description:"Daily news from India’s stock markets, including market moves, company news and past editions.",
-  alternates:{canonical:"/markets"}
-};
+export const metadata=pageMetadata("/markets","Daily Indian Stock Market News & Updates","Read dated Indian stock market updates, Nifty and Sensex news, company developments and source-linked analysis from GVB Markets.");
 export default function MarketsPage(){
   const articles=getMarketArticles();
   const [lead,...others]=articles;

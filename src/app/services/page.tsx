@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
+import { servicePages } from "@/lib/service-pages";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Check, ArrowRight, Mail } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Services | Software, Automation and Analytics",
-  description: "Understand what GVB Tech Solutions builds, how an engagement starts and the decisions we resolve before development."
-};
+export const metadata=pageMetadata("/services","Software Development, AI & Automation Services","Explore custom software development, business process automation, data dashboards, AI integration, web development and technology consulting in India.");
 
 const services = [
   {
@@ -65,7 +63,7 @@ export default function ServicesPage() {
   <div className="gvb-shell">
    <header className="gvb-practice-hero">
     <p className="gvb-label">SERVICES / WHAT WE CAN HELP WITH</p>
-    <h1>Start with the work.<br/><span>Choose the right technology.</span></h1>
+    <h1>Software, AI &amp; automation<br/><span>services for businesses.</span></h1>
     <p>Software is useful when it improves a real task. Here are the areas we work in, when they make sense, and the first things worth getting clear before development.</p>
     <div className="gvb-practice-actions"><Link href="/#project-guide" className="gvb-btn gvb-btn-primary">Find your starting point <ArrowUpRight size={17}/></Link><Link href="/contact" className="gvb-btn gvb-btn-quiet">Discuss a project <ArrowRight size={17}/></Link></div>
    </header>
@@ -80,7 +78,7 @@ export default function ServicesPage() {
        <div className="gvb-practice-cols"><div><h3>Where it fits</h3><p>{s.fit}</p><h3>How we approach it</h3><p>{s.work}</p></div>
         <div className="gvb-practice-outputs"><h3>Useful early outputs</h3><ul>{s.outputs.map(output=><li key={output}><Check size={16}/>{output}</li>)}</ul><p>The precise scope depends on discovery; this is not a fixed package.</p></div>
        </div>
-       <Link className="gvb-practice-inline" href="/contact">Ask about {s.name.toLowerCase()} <ArrowUpRight size={16}/></Link>
+       <Link className="gvb-practice-inline" href={"/services/"+servicePages.find(p=>p.anchor===s.id)!.slug}>Explore {s.name.toLowerCase()} <ArrowUpRight size={16}/></Link>
       </div>
     </section>)}
    </div>

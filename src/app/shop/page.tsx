@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, ShoppingBag, ShieldCheck, Images, PackageCheck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Saree Store",
-  description: "Explore the GVB Saree Store project: a customer collection and a separately authenticated inventory administration experience.",
-  alternates: { canonical: "/shop" },
-};
+export const metadata=pageMetadata("/shop","GVB Saree Store & Textile Technology","Explore the GVB Saree Store project and its customer collection from GVB Tech Solutions.");
 
 const shopUrl = "https://gvb-saree-store.satinycornbread2.chatgpt.site/";
 const adminUrl = "https://saree-finder-by-gvb.satinycornbread2.chatgpt.site/shop-admin.html";

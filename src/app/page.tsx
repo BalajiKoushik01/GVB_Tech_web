@@ -1,14 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AdaptiveGlobe } from "@/components/experience/AdaptiveGlobe";
 import Image from "next/image";
-import { ArrowUpRight, ArrowRight, Download, Layers3, Workflow, BrainCircuit, ChartNoAxesCombined, MonitorSmartphone, Compass, Check, FileText, BookOpen, PanelsTopLeft } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Download, Layers3, Workflow, BrainCircuit, ChartNoAxesCombined, MonitorSmartphone, Compass, Check, FileText, BookOpen, PanelsTopLeft, Newspaper } from "lucide-react";
+export const metadata=pageMetadata("/","Custom Software & Business Automation in India","GVB Tech Solutions in Andhra Pradesh builds custom software, workflow automation, AI systems, dashboards and websites. Explore our free tools or discuss a project.");
 const capabilities = [
-  {href:"/services#software",number:"01",title:"Custom software",icon:Layers3,description:"Purpose-built applications, internal platforms and business tools designed around the way your teams work."},
-  {href:"/services#applied-ai",number:"02",title:"Applied AI",icon:BrainCircuit,description:"Practical AI-assisted experiences and intelligent systems grounded in real business needs."},
-  {href:"/services#automation",number:"03",title:"Workflow automation",icon:Workflow,description:"Streamline repetitive processes, connect tools and create more reliable operational workflows."},
-  {href:"/services#analytics",number:"04",title:"Data & analytics",icon:ChartNoAxesCombined,description:"Accessible reporting and decision-support dashboards that bring clarity to complex information."},
-  {href:"/services#web-products",number:"05",title:"Web & digital products",icon:MonitorSmartphone,description:"Responsive web experiences and modern applications with usability and performance built in."},
-  {href:"/services#advisory",number:"06",title:"Technology consulting",icon:Compass,description:"Product discovery, architecture planning, feasibility studies and hands-on technical guidance."}
+  {href:"/services/custom-software-development",number:"01",title:"Custom software",icon:Layers3,description:"Purpose-built applications, internal platforms and business tools designed around the way your teams work."},
+  {href:"/services/ai-integration",number:"02",title:"Applied AI",icon:BrainCircuit,description:"Practical AI-assisted experiences and intelligent systems grounded in real business needs."},
+  {href:"/services/business-process-automation",number:"03",title:"Workflow automation",icon:Workflow,description:"Streamline repetitive processes, connect tools and create more reliable operational workflows."},
+  {href:"/services/data-analytics-dashboards",number:"04",title:"Data & analytics",icon:ChartNoAxesCombined,description:"Accessible reporting and decision-support dashboards that bring clarity to complex information."},
+  {href:"/services/website-development",number:"05",title:"Web & digital products",icon:MonitorSmartphone,description:"Responsive web experiences and modern applications with usability and performance built in."},
+  {href:"/services/technology-consulting",number:"06",title:"Technology consulting",icon:Compass,description:"Product discovery, architecture planning, feasibility studies and hands-on technical guidance."}
 ];
 const process = [
   {n:"01",t:"Discover",d:"We learn the context, stakeholders and operational challenge."},
@@ -22,19 +24,27 @@ export default function Home() {
      <div className="gvb-shell gvb-hero-grid">
        <div className="gvb-hero-copy">
          <p className="gvb-eyebrow"><span className="gvb-dot"/>Technology & consulting · India</p>
-         <h1>Software that fits<br/><span>the work.</span><br/>Not the other way round.</h1>
-         <p className="gvb-lede">We design software, data systems and automation around the way your organisation actually operates. Clear requirements, careful engineering and useful results come before grand claims.</p>
+         <h1>Custom software<br/>&amp; <span>business automation.</span></h1>
+         <p className="gvb-lede">GVB Tech Solutions builds custom software, AI workflows, business dashboards and websites for organisations in India. We start with your process, identify what can improve, and build around the work your team actually does.</p>
          <div className="gvb-actions">
-           <Link href="/contact" className="gvb-btn gvb-btn-primary">Start a conversation <ArrowUpRight size={18}/></Link>
-           <Link href="/brochure" className="gvb-btn gvb-btn-quiet">View company profile <ArrowRight size={18}/></Link>
+           <Link href="/contact" className="gvb-btn gvb-btn-primary">Discuss your project <ArrowUpRight size={18}/></Link>
+           <Link href="/tools/workflow-estimator" className="gvb-btn gvb-btn-quiet">Try the free calculator <ArrowRight size={18}/></Link>
          </div>
-         <div className="gvb-hero-note"><span className="gvb-note-line"/>Not sure where to start? Use the project guide to put your challenge into words.</div>
+         <div className="gvb-hero-note"><span className="gvb-note-line"/>Not sure where to start? <Link href="/#project-guide" className="underline">Use the interactive project guide.</Link></div>
        </div>
        <div className="gvb-hero-visual" id="project-guide"><AdaptiveGlobe/>
        </div>
      </div>
      <div className="gvb-shell gvb-hero-bottom"><span>Custom software</span><span>Workflow automation</span><span>Applied AI</span><span>Data & analytics</span></div>
    </section>
+   <section className="gvb-resources gvb-discovery" aria-labelledby="discover-resources"><div className="gvb-shell"><div className="gvb-resources-header"><div><p className="gvb-label">FREE PUBLIC RESOURCES</p><h2 id="discover-resources">Useful tools and insights, open to everyone.</h2></div><p>No account needed. Explore a business challenge, follow the markets or learn something practical.</p></div><div className="gvb-discover-grid">
+   {[
+    {href:"/tools/workflow-estimator",label:"BUSINESS TOOL",title:"Automation ROI calculator",description:"Estimate time recovered, annual capacity value and indicative payback.",icon:ChartNoAxesCombined},
+    {href:"/markets",label:"MARKET UPDATES",title:"Indian stock market news",description:"Read source-linked trading-day editions and browse the archive.",icon:Newspaper},
+    {href:"/blog",label:"THE JOURNAL",title:"Technology and business guides",description:"Practical explanations of automation, analytics and applied AI.",icon:BookOpen},
+    {href:"/tools/weavecore",label:"TEXTILE DESIGN",title:"Try WeaveCore",description:"Explore indexed colour editing, repeats and 8-bit BMP export.",icon:Layers3}
+   ].map(item=><Link href={item.href} key={item.href} className="gvb-resource-link"><item.icon size={24}/><span>{item.label}</span><h3>{item.title}</h3><p>{item.description}</p><strong>Explore <ArrowUpRight size={17}/></strong></Link>)}
+   </div></div></section>
    <section className="gvb-section gvb-intro" id="approach">
      <div className="gvb-shell gvb-split">
        <div><p className="gvb-label">OUR POINT OF VIEW</p><h2>Technology should remove friction, <em>not create more of it.</em></h2></div>

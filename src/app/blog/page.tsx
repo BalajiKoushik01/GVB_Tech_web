@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { InsightsExplorer } from "@/components/content/InsightsExplorer";
 
-export const metadata:Metadata={
-  title:"Journal & Insights",
-  description:"Practical explanations of automation, AI evaluation, operational dashboards and reliable software, with decisions and limitations made clear."
-};
+export const metadata=pageMetadata("/blog","Technology Journal: Automation, AI & Data Analytics","Practical guides to workflow automation, software engineering, AI evaluation, dashboards and decision-making, from GVB Tech Solutions.");
 
 export default function BlogPage() {
   return <div className="gvb-journal">
