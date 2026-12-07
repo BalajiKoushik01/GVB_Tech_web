@@ -2,6 +2,8 @@ import { usageSampleSchema } from "@/lib/anonymous-usage";
 import { saveAnonymousUsage } from "@/lib/anonymous-usage-storage";
 import { readJsonRequest } from "@/lib/request-json";
 import { allowPublicRequest,rateLimitResponse } from "@/lib/public-rate-limit";
+import sitemap from "../../sitemap";
+const approvedPages=new Set([...sitemap().map(item=>new URL(item.url).pathname),"/predictor"]);
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const empty=()=>new Response(null,{status:204,headers:{"Cache-Control":"no-store"}});
@@ -13,7 +15,7 @@ export async function POST(request:Request){
  const body=await readJsonRequest(request,1000);
  if(!body.ok)return json(body.error,body.status);
  const parsed=usageSampleSchema.safeParse(body.value);
- if(!parsed.success)return json("Invalid anonymous usage sample",400);
+ if(!parsed.success||parsed.data.context&&!approvedPages.has(parsed.data.context.page))return json("Invalid anonymous usage sample",400);
  try{await saveAnonymousUsage(parsed.data);return empty();}
  catch(error){console.error("Anonymous usage storage failed",error instanceof Error?error.name:"unknown");return json("Usage storage unavailable",503);}
 }

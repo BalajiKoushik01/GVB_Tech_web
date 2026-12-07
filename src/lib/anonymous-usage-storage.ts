@@ -18,7 +18,7 @@ export async function saveAnonymousUsage(sample:UsageSample,now=Date.now()){
  if((cache.get(day)||0)>now)return false;
  for(let attempt=0;attempt<3;attempt++){
   const old=await getDay(day);
-  const next=addSample(old?.data||emptyUsageDay(day),sample);
+  const next=addSample(old?.data||emptyUsageDay(day),sample,now);
   if(!next){cache.clear();cache.set(day,now+300000);return false;}
   try{
    await put(path(day),JSON.stringify(next),{access:"private",addRandomSuffix:false,contentType:"application/json",ttlDays:60,cacheControlMaxAge:60,...(old?{ifMatch:old.etag}:{allowOverwrite:false})});

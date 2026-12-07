@@ -1,12 +1,12 @@
 // Shared allowlists: analytics stores navigation and named actions only, never text or field values.
 export const PUBLIC_PATHS = ["/","/about","/blog","/brochure","/careers","/contact","/markets","/portfolio","/predictor","/privacy","/services","/shop","/terms","/tools/weavecore","/tools/workflow-estimator"] as const;
-export const ACTIONS = ["calculator_changed","calculator_reset","calculator_copy","guide_choice","guide_copy","guide_email","guide_reset","market_search","market_filter","journal_search","journal_filter","enquiry_submitted","contact_cta","email_click","phone_click","whatsapp_click"] as const;
+export const ACTIONS = ["calculator_changed","calculator_reset","calculator_copy","guide_choice","guide_copy","guide_email","guide_reset","market_search","market_filter","journal_search","journal_filter","enquiry_started","enquiry_attempted","enquiry_failed","enquiry_submitted","contact_cta","email_click","phone_click","whatsapp_click"] as const;
 export type Action = typeof ACTIONS[number];
 export const ACTION_LABELS: Record<Action,string> = {
   calculator_changed:"Calculator used",calculator_reset:"Calculator reset",calculator_copy:"Calculator copy clicked",
   guide_choice:"Project guide choice",guide_copy:"Project brief copied",guide_email:"Project brief email clicked",guide_reset:"Project guide reset",
   market_search:"Markets search used",market_filter:"Markets filter used",journal_search:"Journal search used",journal_filter:"Journal filter used",
-  enquiry_submitted:"Enquiry successfully submitted",contact_cta:"Project enquiry link clicked",email_click:"Email link clicked",phone_click:"Phone link clicked",whatsapp_click:"WhatsApp link clicked"
+  enquiry_started:"Enquiry form started",enquiry_attempted:"Enquiry submission attempted",enquiry_failed:"Enquiry submission failed",enquiry_submitted:"Enquiry successfully submitted",contact_cta:"Project enquiry link clicked",email_click:"Email link clicked",phone_click:"Phone link clicked",whatsapp_click:"WhatsApp link clicked"
 };
 export const SOURCES=["Direct / unattributed","LinkedIn","Google","Other referral"] as const;
 export type Source=typeof SOURCES[number];

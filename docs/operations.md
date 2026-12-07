@@ -34,3 +34,30 @@ Use Vercel's dashboard to redeploy or promote the **last known-good deployment**
 | _Fill before release_ | | | | | |
 
 See [deployment architecture](deployment-cloudflare-vercel.md) for DNS/Cloudflare specifics and [quality checklist](quality-review.md) for manual testing.
+
+### Business intelligence and privacy-aware attribution
+
+The private website dashboard at `/admin/website` shows 7- and 30-day anonymous
+daily rollups, specific public-page performance, recognized acquisition channels
+and marketing campaigns, approximate focused time, viewport/scroll/time bands,
+observed section transitions, named feature and enquiry actions, and confirmed
+enquiry demand by selected service. Its aggregate CSV export requires the same
+admin authentication and excludes enquiry contacts and session identifiers.
+
+Promotional links support these fixed campaign values: `public-tools`,
+`daily-markets`, `journal`, `services`, and `portfolio`. For example:
+`https://gvbtech.in/tools/workflow-estimator?utm_source=linkedin&utm_medium=social&utm_campaign=public-tools`.
+Only the recognized category is retained; unrecognized tags and original query
+strings or referrer paths are discarded. Attribution is in-memory for the
+document, and may be lost on reload or outside the site.
+
+Basic analytics stores daily aggregate counters, not visitor-specific histories.
+The current budget remains 30 intervals per day and 60-day retention. One
+interval covers a visible page stint; measured active time is rounded down to
+ten seconds and capped at five minutes. Reports identify date-range coverage
+and capped days; counts are observations rather than exact unique visitors,
+conversion journeys or sales. Overall visitor estimates and country/device
+information remain in Vercel Analytics. Optional detailed anonymous session
+statistics require explicit opt-in; the privacy page supports disabling analytics
+and respects supported browser privacy signals. Contact information is kept
+separately in the enquiry inbox and is not joined to the analytics data.

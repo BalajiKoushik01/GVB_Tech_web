@@ -84,7 +84,7 @@ function startTracker(visitorId:string):Tracker{
   dirty=false;lastSaved=Date.now();
   // keepalive allows the last best-effort snapshot during navigation away. Limit to five
   // writes/session to preserve the shared storage budget. No data goes to advertising vendors.
-  void fetch("/api/engagement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(record),keepalive:true,credentials:"omit"}).catch(()=>{});
+  void fetch("/api/engagement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(record),keepalive:true,credentials:"omit",referrerPolicy:"origin"}).catch(()=>{});
  }
  function recordAction(name:Action,once:boolean){
   if(!path||readChoice()!=="allow")return;
@@ -128,7 +128,7 @@ export function AnalyticsPrivacyChoices(){
  const choice=useChoice();
  return <section id="analytics-choices" className="mt-8 p-4 border rounded-xl border-slate-600">
   <h2 className="text-2xl text-white font-semibold">Analytics and cookie preferences</h2>
-  <p className="mt-2">Basic anonymous usage statistics count public feature use and approximate active time without a visitor identifier or tracking cookie. Optional detailed analytics measures anonymous sessions only when you enable it. Decline analytics to stop both types of measurement on this browser.</p>
+  <p className="mt-2">Basic anonymous usage statistics count public page and feature use, general traffic channels, scroll depth and approximate active time without a visitor identifier or tracking cookie. Optional detailed analytics measures anonymous sessions only when you enable it. Decline analytics to stop both types of measurement on this browser.</p>
   <p className="mt-2 font-semibold" role="status">Current preference: {choice==="allow"?"Detailed analytics enabled":choice==="deny"?"Analytics declined":choice==="blocked"?"Analytics disabled by browser privacy settings":"Basic anonymous statistics only"}.</p>
   <p className="mt-2 text-sm text-slate-300">Your choice is remembered in a non-identifying preference cookie and browser storage. You can change it at any time.</p>
   <div className="flex flex-wrap gap-3 mt-3"><button className="border border-slate-500 rounded-md px-3 py-2" type="button" onClick={()=>choose("deny")}>Decline all analytics</button><button className="border border-slate-500 rounded-md px-3 py-2 disabled:opacity-50" type="button" disabled={choice==="blocked"} onClick={()=>choose("basic")}>Basic statistics only</button><button className="border border-slate-500 rounded-md px-3 py-2 disabled:opacity-50" type="button" disabled={choice==="blocked"} onClick={()=>choose("allow")}>Enable detailed analytics</button></div>

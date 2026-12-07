@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { enquiryChoices } from "@/lib/service-pages";
 import { reportWebsiteAction } from "@/components/analytics/WebsiteEngagement";
@@ -28,6 +28,8 @@ export default function ContactForm({initialService}:{initialService:string}) {
     const [successMessage, setSuccessMessage] = useState("");
     const [submissionError, setSubmissionError] = useState("");
     const [fallbackUrl, setFallbackUrl] = useState("");
+    const formStarted=useRef(false);
+    function markStarted(){if(!formStarted.current){formStarted.current=true;reportWebsiteAction("enquiry_started");}}
 
     const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>({
         resolver: zodResolver(schema),
@@ -35,6 +37,7 @@ export default function ContactForm({initialService}:{initialService:string}) {
     });
 
     const onSubmit = async (data: FormData) => {
+        reportWebsiteAction("enquiry_attempted");
         setIsSubmitting(true);
         setSubmissionError("");
         setFallbackUrl("");
@@ -51,11 +54,13 @@ export default function ContactForm({initialService}:{initialService:string}) {
                 if (!result.success || typeof result.reference !== "string") throw new Error("No receipt received");
                 setSuccessMessage("Your enquiry was received. Reference: " + result.reference + ". We will review what you shared.");
                 reportWebsiteAction("enquiry_submitted");
+                formStarted.current=false;
                 reset();
             } else {
                 throw new Error("Failed to submit");
             }
         } catch (error) {
+            reportWebsiteAction("enquiry_failed");
             console.error("Submission failed", error instanceof Error ? error.name : "unknown");
             // Fallback to WhatsApp if DB fails
             const text = `Hello GVB Tech Solutions,\n\nI am ${data.name}.\nEmail: ${data.email}\n${data.phone ? `Phone: ${data.phone}` : ''}\nInterested Service: ${data.service}\n\nMessage:\n${data.message}`;
@@ -107,7 +112,7 @@ export default function ContactForm({initialService}:{initialService:string}) {
                                     {successMessage}<button type="button" className="block mx-auto mt-4 underline text-white" onClick={()=>setSuccessMessage("")}>Send another enquiry</button>
                                 </div>
                             ) : (
-                                <form method="post" action="/api/contact" onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                                <form method="post" action="/api/contact" onChange={markStarted} onSubmit={event=>void handleSubmit(onSubmit,()=>reportWebsiteAction("enquiry_attempted"))(event)} className="space-y-6">
                                     <div className="absolute -left-[10000px]" aria-hidden="true"><label htmlFor="website">Leave this field empty</label><input id="website" tabIndex={-1} autoComplete="off" {...register("website")} /></div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
