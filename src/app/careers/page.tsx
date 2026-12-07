@@ -8,25 +8,25 @@ import Link from "next/link";
 
 const areasOfInterest = [
     {
-        title: "Automation & Systems Engineer",
+        title: "Automation & systems engineering",
         dept: "Software & Automation",
         type: "Area of interest",
         icon: Target,
         desc: "Design and implement workflow automation engines, background task processors, and API integrations."
     },
     {
-        title: "Full Stack Engineer",
+        title: "Full-stack development",
         dept: "Web & App Platforms",
         type: "Area of interest",
         icon: Code2,
         desc: "Build modern web applications with Next.js, React, and real-time data visualization consoles."
     },
     {
-        title: "Applied AI Engineer",
+        title: "Applied AI & data engineering",
         dept: "Data & AI Systems",
         type: "Area of interest",
         icon: Brain,
-        desc: "Develop machine learning models, computer vision pipelines, and predictive analytics integrations."
+        desc: "Explore computer vision, data preparation, analytical pipelines and practical model evaluation."
     }
 ];
 
@@ -57,7 +57,7 @@ export default function CareersPage() {
                         transition={{ delay: 0.2 }}
                         className="text-xl md:text-2xl text-white/60 max-w-3xl mx-auto font-bold tracking-tight"
                     >
-                        We welcome thoughtful expressions of interest from people who like untangling real technical problems. The areas below describe the work we are interested in, not confirmed vacancies.
+                        We welcome introductions from people who enjoy solving real technical problems. Share a portfolio, a project or a short example of how you approached a problem. The areas below describe interests, not confirmed vacancies.
                     </motion.p>
                 </div>
 

@@ -1,0 +1,44 @@
+{
+  "slug": "2026-12-07-morning",
+  "date": "2026-12-07",
+  "publishedAt": "2026-12-07T12:01:42+05:30",
+  "category": "Market pulse",
+  "title": "IT stocks lead the opening advance as Nifty trades above 25,750",
+  "summary": "Indian benchmarks opened higher before the early advance moderated. At 9:45 a.m. IST, both were about 0.35% higher. By late morning, technology stocks continued to stand out even as the wider benchmarks traded near flat. This is an intraday report, not a closing edition.",
+  "sections": [
+    {
+      "heading": "The early move",
+      "body": "Kotak Neo reported the Sensex at 84,086.90 and the Nifty 50 at 25,789.50 around 9:45 a.m. IST on 7 December. The gains were 289.96 points and 90.60 points, respectively. These are historical morning observations, not current quotations. Friday's benchmark closes were 83,796.94 and 25,698.90."
+    },
+    {
+      "heading": "Technology shares stand apart",
+      "body": "Financial Express reported strong early trading in Infosys, HCL Technologies, TCS and Tech Mahindra, with its market coverage identifying IT as the leading sector. Kotak's 9:45 snapshot showed Bank Nifty and Nifty Financial Services marginally lower. A rising benchmark alongside weaker financial indices illustrates why sector performance is worth checking separately. In its 11:56 a.m. update, Financial Express reported that Tech Mahindra was up nearly 5%, TCS and HCL Technologies around 4%, and Infosys 3.6%. The article described the headline benchmarks as near flat by late morning. These are dated intraday observations, not final gains."
+    },
+    {
+      "heading": "The policy backdrop",
+      "body": "The market entered the new week after the Reserve Bank of India's 4 December policy increase of 50 basis points, taking the repo rate to 6%. Financial Express highlighted rate-sensitive sectors as an area of attention. The early divergence does not establish how the rate decision will affect the full session or individual companies."
+    },
+    {
+      "heading": "What the snapshot can and cannot tell us",
+      "body": "The NSE's published 2026 equity holiday list does not identify 7 December as a holiday. Market reporting confirms trading opened. The figures above are from the morning; the final direction, breadth and closing levels remain unknown until the trading session is complete. GVB Markets will publish the closing edition separately after verification."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Kotak Neo — 7 December morning market update",
+      "url": "https://www.kotakneo.com/news/market-news/stock-market-update-7-december-2026-sensex-nifty/"
+    },
+    {
+      "name": "Financial Express — live market coverage",
+      "url": "https://www.financialexpress.com/market/sensex-nifty-live-updates-nikkei-kospi-nasdaq-us-markets-asia-gold-silver-rate-crude-oil-dow-rupee-dollar-stock-market-updates-3-4403043/"
+    },
+    {
+      "name": "NSE — 2026 equity trading holiday circular",
+      "url": "https://archives.nseindia.com/content/circulars/CMTR71775.pdf"
+    },
+    {
+      "name": "Reserve Bank of India — 4 December policy resolution",
+      "url": "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx/BS_PressReleaseDisplay.aspx?prid=64116"
+    }
+  ]
+}

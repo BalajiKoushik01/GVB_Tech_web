@@ -34,7 +34,7 @@ export const servicePages = [
   slug:"ai-integration",anchor:"applied-ai",name:"AI integration & applied AI development",service:"applied-ai",
   description:"Practical AI integration services in India: document extraction, classification, computer vision and AI-assisted workflows with evaluation and human review.",
   intro:"AI can help when a task involves unstructured documents, images or language that a conventional rule struggles to handle. It is not a requirement for every software project. We compare simpler alternatives and evaluate the quality of an AI-assisted workflow before suggesting wider use.",
-  useCases:["Extracting structured fields from documents for human review","Image classification and visual search for controlled workflows","AI-assisted internal tools with defined data access and approval rules"],
+  useCases:["Extracting structured fields from documents for human review","Image classification and visual search for controlled workflows","AI-assisted internal tools with defined data access and approval rules","Image and video data preparation with quality checks"],
   approach:"We establish a baseline, select real representative examples, define error tolerances and check privacy constraints. A proof of concept should show both correct and incorrect results, including how the user notices and corrects an uncertain output.",
   question:"Can AI make every decision automatically?",
   answer:"No. Reliability depends on task and data quality. A review step or conventional rule may be more appropriate, especially where an error has significant consequences.",
@@ -50,7 +50,7 @@ export const servicePages = [
   question:"Can we improve an existing website rather than rebuild it?",
   answer:"Yes, where the existing implementation is maintainable. We review its content, interface, technical constraints and the most important conversion actions before recommending changes.",
   related:{path:"/blog/building-reliable-digital-products",label:"Read: Building reliable digital products"},
-  second:{path:"/portfolio",label:"Explore our technical work"}
+  second:{path:"/blog/from-website-visits-to-qualified-enquiries",label:"Read: From website visits to qualified enquiries"}
  },
  {
   slug:"technology-consulting",anchor:"advisory",name:"Technology consulting & software advisory",service:"strategy",

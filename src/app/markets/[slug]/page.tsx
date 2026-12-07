@@ -18,7 +18,7 @@ export default async function ArticlePage({params}:Props){
  return <div className="markets-page"><article className="gvb-shell markets-article">
  <JsonLd data={articleData("/markets/"+slug,a.title,a.summary,a.publishedAt)}/><JsonLd data={breadcrumbs([{name:"GVB Markets",path:"/markets"},{name:a.title,path:"/markets/"+slug}])}/><Link className="markets-back" href="/markets"><ArrowLeft size={17}/> GVB Markets</Link>
  <p className="markets-kicker">{a.category} · <time dateTime={a.date}>{formatMarketDate(a.date)}</time></p><h1>{a.title}</h1><p className="markets-deck">{a.summary}</p>
- <p className="markets-byline">GVB Markets · Published {formatMarketDate(a.publishedAt)}</p>
+ <p className="markets-byline">GVB Markets · Published <time dateTime={a.publishedAt}>{formatMarketDate(a.publishedAt)} at {new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date(a.publishedAt))} IST</time></p>
  {a.sections.map((s,i)=><section key={i}><h2>{s.heading}</h2><p>{s.body}</p></section>)}
  <section className="markets-sources"><h2>Sources</h2><ul>{a.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name} <ArrowUpRight size={15}/></a></li>)}</ul></section>
  <aside className="markets-disclaimer">For information only. Not investment advice or live market prices.</aside>

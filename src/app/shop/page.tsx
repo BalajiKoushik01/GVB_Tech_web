@@ -16,7 +16,7 @@ export default function SareeStorePage() {
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:"clamp(25px,5vw,74px)",alignItems:"center"}}>
             <div>
               <h1 style={{fontSize:"clamp(44px,7vw,84px)",lineHeight:1.02,letterSpacing:"-.05em",margin:"12px 0 22px"}}>GVB Saree <span style={{color:"#8ac7bf"}}>Store.</span></h1>
-              <p className="gvb-lede">A digital collection designed around a simple idea: customers can choose a saree without the team opening every box.</p>
+              <p className="gvb-lede">Browse the saree collection, shortlist designs and contact the team about availability and fulfilment. The supporting inventory tools help the team locate items without opening every box.</p>
               <div className="gvb-actions">
                 <a className="gvb-btn gvb-btn-primary" href={shopUrl}>Open saree collection <ArrowUpRight size={18}/></a>
                 <Link className="gvb-btn gvb-btn-quiet" href="/portfolio">Explore our technology</Link>
@@ -35,7 +35,7 @@ export default function SareeStorePage() {
       <section className="gvb-section" style={{paddingTop:0}}>
         <div className="gvb-shell">
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:16}}>
-            {[{icon:Images,title:"A visual collection",text:"Browse approved cropped product photos, inspect colours, and shortlist designs."},{icon:PackageCheck,title:"Order requests",text:"Selected product references connect the customer’s request to the fulfilment team."},{icon:ShieldCheck,title:"A protected workspace",text:"Image identification, physical box numbers, model weights, stock records and customer requests are restricted to authorized administrators."}].map(({icon:Icon,title,text})=><article key={title} style={{border:"1px solid #2a4051",borderRadius:14,padding:23,background:"#0d1b2d"}}><Icon size={28} color="#8ac7bf" aria-hidden="true"/><h2 style={{fontSize:21,margin:"14px 0 9px"}}>{title}</h2><p style={{color:"#b5c9d9",fontSize:15,lineHeight:1.65}}>{text}</p></article>)}
+            {[{icon:Images,title:"A visual collection",text:"Browse approved cropped product photos, inspect colours, and shortlist designs."},{icon:PackageCheck,title:"Order requests",text:"Use the selected product reference when making an enquiry. Availability, final pricing and fulfilment are confirmed by the shop team."},{icon:ShieldCheck,title:"A protected workspace",text:"Image identification, physical box numbers, model weights, stock records and customer requests are restricted to authorized administrators."}].map(({icon:Icon,title,text})=><article key={title} style={{border:"1px solid #2a4051",borderRadius:14,padding:23,background:"#0d1b2d"}}><Icon size={28} color="#8ac7bf" aria-hidden="true"/><h2 style={{fontSize:21,margin:"14px 0 9px"}}>{title}</h2><p style={{color:"#b5c9d9",fontSize:15,lineHeight:1.65}}>{text}</p></article>)}
           </div>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:20,flexWrap:"wrap",marginTop:36,padding:"22px 0",borderTop:"1px solid #324558"}}>
             <div><h2 style={{fontSize:22}}>Inventory administration</h2><p style={{color:"#b5c9d9",lineHeight:1.6,marginTop:6}}>For authorized staff only. Sign in with your approved account.</p></div>

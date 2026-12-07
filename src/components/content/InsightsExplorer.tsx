@@ -40,7 +40,7 @@ export function InsightsExplorer() {
       const minutes=Math.max(3,Math.ceil(words/210));
       return <Link href={`/blog/${article.slug}`} key={article.slug} className="gvb-insights-article">
         <div className="gvb-insights-article-meta"><span>{article.category}</span><span><Clock3 size={13}/> {minutes} min read</span></div>
-        <h2>{article.title}</h2><p>{excerpt}</p><span className="gvb-insights-read">Read article <ArrowUpRight size={16}/></span>
+        <h2>{article.title}</h2>{article.publishedAt&&<time dateTime={article.publishedAt} className="block text-sm text-slate-300 mb-3">{new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"Asia/Kolkata"}).format(new Date(article.publishedAt))}</time>}<p>{excerpt}</p><span className="gvb-insights-read">Read article <ArrowUpRight size={16}/></span>
         <span className="gvb-insights-serial" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
       </Link>;
     })}</div> : <div className="gvb-insights-empty"><p>No articles match that search. Try another term or show the full journal.</p><button type="button" onClick={()=>{setCategory("All");setQuery("");}}><X size={16}/> Clear filters</button></div>}

@@ -1,4 +1,61 @@
-export const articles = [
+export type JournalArticle={slug:string;title:string;category:"Automation"|"Applied AI"|"Analytics"|"Engineering";publishedAt?:string;sections:readonly (readonly [string,string])[]};
+export const articles:readonly JournalArticle[] = [
+{
+  "slug": "from-website-visits-to-qualified-enquiries",
+  "title": "From website visits to qualified enquiries: what should a business measure?",
+  "category": "Analytics",
+  "publishedAt": "2026-12-07T12:01:42+05:30",
+  "sections": [
+    [
+      "Start with the business outcome",
+      "A website can attract attention without generating useful enquiries. Identify one primary action for each page: reading a technical article, testing a calculator, requesting a quotation or contacting the right service team. Then distinguish those interactions from a completed form submission and, ultimately, an enquiry that has been reviewed and qualified by a person."
+    ],
+    [
+      "Build a simple measurement funnel",
+      "Imagine a hypothetical website with 500 visits, 60 contact-page visits and 12 completed forms in a month. This implies about 2.4 submissions per 100 visits, but it does not prove that every form came from a distinct visitor or that every enquiry is a buyer. Keep contact clicks, form completions, qualified leads and sales separate. Use consistent periods and reconcile submissions with the inbox."
+    ],
+    [
+      "Understand acquisition without guessing identities",
+      "Broad traffic channels and deliberately tagged campaign links help compare posts, search and referrals. A visitor may arrive from a shared message, switch devices or return later directly, so attribution is always incomplete. Prefer aggregate measurements, avoid retaining unnecessary identifiers and be clear about what the business collects. Never treat approximate time on a page as proof of purchase intent."
+    ],
+    [
+      "Identify friction before buying more traffic",
+      "Measure whether users can reach a service page, find an appropriate call to action and submit a valid enquiry. Check loading, small-screen layout, form errors and the clarity of the offer. If people use a calculator but rarely explore a service, improve the connection between the resource and the next useful step rather than adding intrusive prompts."
+    ],
+    [
+      "Use a review cycle, not a vanity dashboard",
+      "Compare weekly and monthly trends using counts alongside percentages. At small volumes, a few visitors can substantially change a conversion rate. Document the content change, give it enough time to produce observations and review actual enquiries before deciding whether it worked. The goal is to make the website a useful route into a conversation, not simply to inflate page views."
+    ]
+  ]
+},
+{
+  "slug": "designing-an-offline-data-pipeline-with-quality-checks",
+  "title": "An offline data pipeline: how to make quality checks repeatable",
+  "category": "Engineering",
+  "publishedAt": "2026-12-07T12:01:42+05:30",
+  "sections": [
+    [
+      "Define the unit of delivery",
+      "An image or video dataset is not useful merely because it is large. Begin with the target format, labelling instructions, accepted quality thresholds and how the receiving team will validate it. A hypothetical image batch might require original files, a separate annotation file and a manifest containing non-personal identifiers and file checksums."
+    ],
+    [
+      "Keep each processing stage separate",
+      "Store the incoming files unchanged; create separate working copies for transformations, annotations and approved exports. A manifest ties each derivative back to its original and records the processing version. Re-running a job should not silently overwrite the approved dataset or generate inconsistent identifiers."
+    ],
+    [
+      "Make the review queue explicit",
+      "Use automatic checks for unreadable files, duplicates, missing annotations and invalid label classes. Send ambiguous cases to human review instead of inventing labels. For example, a video frame with an unclear object boundary belongs in an exception queue until a reviewer resolves it according to the agreed instructions."
+    ],
+    [
+      "Plan capacity and recovery",
+      "Offline processing requires local disk space for originals, working files, backups and outputs. Run a representative sample through the entire pipeline and measure processing time, review time and output size. Test recovery after a deliberately interrupted job and verify that the exported manifest agrees with the files."
+    ],
+    [
+      "Release datasets with evidence",
+      "Before handing over a batch, check the delivery specification, confirm that exceptions are resolved or clearly flagged, and record sampling methods and review results. Keep data access and retention aligned with the agreed purpose. These practices make it easier to explain a quality failure and improve the next batch without losing the original evidence."
+    ]
+  ]
+},
 {
   "slug": "how-to-read-an-indian-market-update",
   "title": "How to read an Indian market update in five minutes",
@@ -179,4 +236,4 @@ sections:[
 ["Release in small, reviewable increments","Use automated checks for types, linting, tests and production builds. Deploy a limited feature, observe whether it solves the intended problem and gather feedback before expanding. Document what changed and how to roll back. A steady release process usually reduces risk more effectively than a large launch with many untested assumptions."],
 ["Define success beyond launch day","Track a few measures tied to the product's purpose, such as completion time, error rate, adoption or support requests. Review those measures after users have had time to work with the new system. The product is finished only when the intended improvement is visible in real use."]
 ]}
-] as const;
+];

@@ -10,7 +10,7 @@ export default function PortfolioPage(){
  return <div className="gvb-work">
   <header className="gvb-shell gvb-work-head">
     <p className="gvb-label">SELECTED TECHNICAL WORK</p><h1>Show the work.<br/><em>Explain the decisions.</em></h1>
-    <p>This collection covers prototypes, research and engineering experiments. It is not a list of commissioned client engagements. Each entry links to the available source and identifies limitations that matter.</p>
+    <p>This collection includes our own live website alongside prototypes, research and engineering experiments. It is not a list of commissioned client engagements. Each entry links to the available source and identifies limitations that matter.</p>
   </header>
   <section className="gvb-shell gvb-work-section" aria-label="Project collection">
    <div className="gvb-work-filters" role="group" aria-label="Filter projects">

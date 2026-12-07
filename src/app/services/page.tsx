@@ -9,35 +9,35 @@ const services = [
   {
     id: "software", name: "Custom software", index: "01",
     lead: "Your process is distinctive. The software should accommodate it without becoming difficult to maintain.",
-    fit: "Internal applications, customer or partner portals, workflow management and tools that replace fragile spreadsheets.",
+    fit: "Internal applications, inventory tracking, customer or partner portals, workflow management and tools that replace fragile spreadsheets.",
     work: "We map the tasks, permissions, exceptions and hand-offs before choosing the interface and architecture.",
     outputs: ["Requirements and priority map", "Prototype of key user journeys", "Build plan with acceptance criteria"]
   },
   {
     id: "automation", name: "Workflow automation", index: "02",
     lead: "Reduce repeat entry and follow-up work without losing control of the exceptions.",
-    fit: "Reconciliations, notifications, approvals, data transfers and repetitive processes across existing tools.",
+    fit: "Invoice preparation, reconciliations, notifications, approvals, data transfers and repetitive processes across existing tools.",
     work: "We identify reliable triggers, document failure paths and decide where a person should remain in the loop.",
     outputs: ["Current-process and exception map", "Integration and ownership plan", "Small, measurable pilot"]
   },
   {
     id: "analytics", name: "Data and dashboards", index: "03",
     lead: "Put consistent numbers in front of the people who can act on them.",
-    fit: "Operational reporting, KPI definitions, monitoring views, data consolidation and exception alerts.",
+    fit: "Operational reporting, KPI definitions, monitoring views, data cleaning and consolidation, exception alerts and data preparation workflows.",
     work: "We start with decisions and data definitions, not chart types. Source quality and refresh needs shape the design.",
     outputs: ["Metric dictionary and source review", "Decision-focused dashboard prototype", "Data quality and refresh plan"]
   },
   {
     id: "applied-ai", name: "Applied AI", index: "04",
     lead: "Use AI where it demonstrably helps; keep the decision and its risks understandable.",
-    fit: "Document extraction, structured assistance, classification, computer vision and bounded decision-support tasks.",
+    fit: "Document extraction, visual inventory matching, image and video data preparation, classification, computer vision and bounded decision-support tasks.",
     work: "We check whether a simpler rule or search system would be enough, then evaluate model quality and oversight needs.",
     outputs: ["Feasibility and risk review", "Baseline and evaluation criteria", "Human-reviewed proof of concept"]
   },
   {
     id: "web-products", name: "Web and digital products", index: "05",
     lead: "Give customers and teams a fast, accessible interface that makes the next action obvious.",
-    fit: "Business websites, product interfaces, interactive tools and connected web applications.",
+    fit: "Business websites, product interfaces, interactive tools, connected web applications and privacy-aware acquisition and enquiry analytics.",
     work: "We work through content structure, tasks, responsiveness, performance, security and maintainability together.",
     outputs: ["Information architecture and content plan", "Responsive interaction prototype", "Delivery and maintenance checklist"]
   },

@@ -1,9 +1,19 @@
 export type Study = {
-  slug:string; title:string; category:"Industrial systems"|"Textile design"|"Applied research"|"Media tools";
+  slug:string; title:string; category:"Industrial systems"|"Textile design"|"Applied research"|"Media tools"|"Web platforms";
   status:string; summary:string; context:string; approach:string[];
   technicalWork:string[]; constraints:string[]; repository:string; stack:string[];
 };
 export const studies:Study[]=[
+{
+ slug:"gvb-web-platform",title:"GVB Tech website & business analytics",category:"Web platforms",status:"Live first-party website",
+ summary:"Our own public website combines service discovery, dated editorial content, free interactive tools and privacy-aware enquiry measurement.",
+ context:"A company website is valuable when visitors can find relevant information, assess the services and take the next useful step. GVB Tech's site is a first-party example of combining useful content with functional business tools.",
+ approach:["Next.js pages for service discovery, market editions and technical articles.","Interactive workflow calculator and project guide with clear assumptions and limits.","Aggregate website activity and a separate, access-controlled enquiry inbox."],
+ technicalWork:["Market reports use validated, dated JSON files and original source links.","The workflow calculator has regression tests for time, cost and payback assumptions.","The site generates canonical URLs and a sitemap; anonymous analytics aggregates accepted public-page and action observations without storing raw user input."],
+ constraints:["Visitor analytics are estimates; browser privacy choices and collection limits can reduce coverage.","Calculator results are illustrative estimates, not guaranteed savings or investment outcomes.","A submitted enquiry does not establish a qualified lead, sale or customer result; administrative access remains restricted."],
+ repository:"https://github.com/BalajiKoushik01/GVB_Tech_web",stack:["Next.js","TypeScript","React","Vercel","Analytics"]
+},
+
 {
  slug:"rangeready",title:"RangeReady",category:"Industrial systems",status:"Engineering prototype",
  summary:"An RF test workbench connecting instrument control, configuration, monitoring and reporting.",
@@ -68,4 +78,4 @@ export const studies:Study[]=[
  repository:"https://github.com/BalajiKoushik01/video_generation_model",stack:["Python","FFmpeg","LLM APIs","Video tools"]
 }
 ];
-export const categories=["All","Industrial systems","Textile design","Applied research","Media tools"] as const;
+export const categories=["All","Web platforms","Industrial systems","Textile design","Applied research","Media tools"] as const;
