@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { indiaDay,isAction,publicPath,trafficSource,type Action,type EngagementSnapshot,type PageMetric,type EventMetric } from "@/lib/website-analytics";
@@ -7,23 +6,25 @@ import { indiaDay,isAction,publicPath,trafficSource,type Action,type EngagementS
 const preferenceKey="gvb-engagement-choice-v1";
 const visitorKey="gvb-engagement-visitor-v1";
 const choiceEvent="gvb-engagement-choice";
-const eventName="gvb-engagement-action";
-type Choice="unknown"|"allow"|"deny"|"blocked";
+export const eventName="gvb-engagement-action";
+const preferenceCookie="__Host-gvb_analytics_choice";
+type Choice="unknown"|"basic"|"allow"|"deny"|"blocked";
 
 function privacySignal(){
  return navigator.doNotTrack==="1"||(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl===true;
 }
-function readChoice():Choice{
+export function readChoice():Choice{
  if(typeof window==="undefined")return "unknown";
  if(privacySignal())return "blocked";
- try{const choice=localStorage.getItem(preferenceKey);return choice==="allow"||choice==="deny"?choice:"unknown";}catch{return "blocked";}
+ try{const choice=localStorage.getItem(preferenceKey);const cookie=document.cookie.split(";").map(part=>part.trim()).find(part=>part.startsWith(preferenceCookie+"="))?.split("=")[1];if(choice==="deny"||cookie==="deny")return "deny";if(choice==="basic"||cookie==="basic")return "basic";return choice==="allow"||cookie==="allow"?"allow":"unknown";}catch{return "blocked";}
 }
 function subscribe(callback:()=>void){
  window.addEventListener("storage",callback);window.addEventListener(choiceEvent,callback);
  return ()=>{window.removeEventListener("storage",callback);window.removeEventListener(choiceEvent,callback);};
 }
-function choose(choice:"allow"|"deny"){
- try{localStorage.setItem(preferenceKey,choice);if(choice==="deny")localStorage.removeItem(visitorKey);}catch{/* No storage means no collection. */}
+function choose(choice:"basic"|"allow"|"deny"){
+ try{localStorage.setItem(preferenceKey,choice);if(choice!=="allow")localStorage.removeItem(visitorKey);}catch{/* No storage means no collection. */}
+ try{document.cookie=preferenceCookie+"="+choice+"; Max-Age=15552000; Path=/; SameSite=Lax; Secure";}catch{/* Preference storage may be disabled. */}
  window.dispatchEvent(new Event(choiceEvent));
 }
 function getVisitor(){
@@ -37,6 +38,27 @@ function getVisitor(){
 // Called only for successful named actions. Never pass a user's inputs.
 export function reportWebsiteAction(action:Action){if(isAction(action))window.dispatchEvent(new CustomEvent(eventName,{detail:action}));}
 
+export function namedDomActions(e:Event):{name:Action;once:boolean}[]{
+ const target=e.target;if(!(target instanceof Element))return [];
+ const result:{name:Action;once:boolean}[]=[];
+ const action=target.closest("[data-gvb-action]")?.getAttribute("data-gvb-action");
+ if(e.type==="click"){
+  const link=target.closest("a[href]");
+  if(link instanceof HTMLAnchorElement){
+   const url=new URL(link.href,location.origin);
+   if(url.origin===location.origin&&url.pathname==="/contact")result.push({name:"contact_cta",once:false});
+   else if(url.protocol==="mailto:")result.push({name:"email_click",once:false});
+   else if(url.protocol==="tel:")result.push({name:"phone_click",once:false});
+   else if(url.protocol==="https:"&&url.hostname==="wa.me")result.push({name:"whatsapp_click",once:false});
+  }
+ }
+ if(isAction(action)){
+  if(e.type==="click"&&target.closest("button,a"))result.push({name:action,once:false});
+  else if(e.type==="input"&&(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement))result.push({name:action,once:true});
+  else if(e.type==="change"&&target instanceof HTMLSelectElement)result.push({name:action,once:false});
+ }
+ return result;
+}
 type Tracker={page:(path:string|null)=>void;stop:()=>void};
 function startTracker(visitorId:string):Tracker{
  const start=Date.now(),sessionId=crypto.randomUUID();
@@ -70,24 +92,7 @@ function startTracker(visitorId:string):Tracker{
   const row=events.get(name)||{name,count:0};row.count=Math.min(50,row.count+1);events.set(name,row);dirty=true;
  }
  function activity(){tick();lastActivity=performance.now();}
- function domAction(e:Event){
-  const target=e.target;if(!(target instanceof Element))return;
-  const action=target.closest("[data-gvb-action]")?.getAttribute("data-gvb-action");
-  if(e.type==="click"){
-   const link=target.closest("a[href]");
-   if(link instanceof HTMLAnchorElement){
-    const url=new URL(link.href,location.origin);
-    if(url.origin===location.origin&&url.pathname==="/contact")recordAction("contact_cta",false);
-    else if(url.protocol==="mailto:")recordAction("email_click",false);
-    else if(url.protocol==="tel:")recordAction("phone_click",false);
-    else if(url.protocol==="https:"&&url.hostname==="wa.me")recordAction("whatsapp_click",false);
-   }
-  }
-  if(!isAction(action))return;
-  if(e.type==="click"&&(target.closest("button,a")))recordAction(action,false);
-  else if(e.type==="input"&&(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement))recordAction(action,true);
-  else if(e.type==="change"&&target instanceof HTMLSelectElement)recordAction(action,false);
- }
+ function domAction(e:Event){for(const action of namedDomActions(e))recordAction(action.name,action.once);}
  function customAction(e:Event){const name=(e as CustomEvent<unknown>).detail;if(isAction(name)){recordAction(name,false);if(name==="enquiry_submitted")snapshot();}}
  function visibility(){tick();if(document.visibilityState==="hidden")snapshot();else {lastActivity=performance.now();wasActive=document.hasFocus();}}
  function leave(){tick();snapshot();}
@@ -106,28 +111,26 @@ function startTracker(visitorId:string):Tracker{
   document.removeEventListener("visibilitychange",visibility);window.removeEventListener("pagehide",leave);window.removeEventListener("focus",focus);window.removeEventListener("blur",focus);window.removeEventListener(eventName,customAction);}
  };
 }
-function useChoice(){return useSyncExternalStore(subscribe,readChoice,()=>"unknown" as const);}
-export function WebsiteEngagement(){
+export function useChoice(){return useSyncExternalStore(subscribe,readChoice,()=>"unknown" as const);}
+export function WebsiteEngagement({publicPages}:{publicPages:string[]}){
  const choice=useChoice(),pathname=usePathname(),tracker=useRef<Tracker|null>(null);
+ const valid=publicPages.includes(pathname);
  useEffect(()=>{
   if(choice!=="allow"||location.origin!=="https://gvbtech.in")return;
   const visitor=getVisitor();if(!visitor)return;
   const next=startTracker(visitor);tracker.current=next;
   return ()=>{next.stop();tracker.current=null;};
  },[choice]);
- useEffect(()=>{tracker.current?.page(publicPath(pathname));},[pathname,choice]);
- if(choice!=="unknown"||!publicPath(pathname))return null;
- return <aside aria-label="Optional engagement analytics" className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-[80] rounded-xl border border-slate-600 bg-slate-950 text-white shadow-xl p-4 text-sm">
-  <p className="font-semibold text-white">Help us improve GVB Tech</p>
-  <p className="mt-1 text-slate-300">Allow optional analytics to measure time spent, pages viewed and tool usage. We do not record text you type. <Link href="/privacy#analytics-choices" className="underline">Privacy choices</Link></p>
-  <div className="flex flex-wrap gap-2 mt-3"><button type="button" className="rounded-md border border-slate-500 px-3 py-2 focus-visible:outline-2" onClick={()=>choose("deny")}>Decline</button><button type="button" className="rounded-md border border-slate-500 px-3 py-2 focus-visible:outline-2" onClick={()=>choose("allow")}>Allow analytics</button></div>
- </aside>;
+ useEffect(()=>{tracker.current?.page(valid?publicPath(pathname):null);},[pathname,choice,valid]);
+ return null;
 }
 export function AnalyticsPrivacyChoices(){
  const choice=useChoice();
  return <section id="analytics-choices" className="mt-8 p-4 border rounded-xl border-slate-600">
-  <h2 className="text-2xl text-white font-semibold">Optional engagement analytics</h2>
-  <p className="mt-2">Current preference: {choice==="allow"?"Allowed":choice==="deny"?"Declined":choice==="blocked"?"Disabled by browser privacy settings":"Not yet selected"}.</p>
-  <div className="flex flex-wrap gap-3 mt-3"><button className="border border-slate-500 rounded-md px-3 py-2" type="button" onClick={()=>choose("deny")}>Decline analytics</button><button className="border border-slate-500 rounded-md px-3 py-2 disabled:opacity-50" type="button" disabled={choice==="blocked"} onClick={()=>choose("allow")}>Allow analytics</button></div>
+  <h2 className="text-2xl text-white font-semibold">Analytics and cookie preferences</h2>
+  <p className="mt-2">Basic anonymous usage statistics count public feature use and approximate active time without a visitor identifier or tracking cookie. Optional detailed analytics measures anonymous sessions only when you enable it. Decline analytics to stop both types of measurement on this browser.</p>
+  <p className="mt-2 font-semibold" role="status">Current preference: {choice==="allow"?"Detailed analytics enabled":choice==="deny"?"Analytics declined":choice==="blocked"?"Analytics disabled by browser privacy settings":"Basic anonymous statistics only"}.</p>
+  <p className="mt-2 text-sm text-slate-300">Your choice is remembered in a non-identifying preference cookie and browser storage. You can change it at any time.</p>
+  <div className="flex flex-wrap gap-3 mt-3"><button className="border border-slate-500 rounded-md px-3 py-2" type="button" onClick={()=>choose("deny")}>Decline all analytics</button><button className="border border-slate-500 rounded-md px-3 py-2 disabled:opacity-50" type="button" disabled={choice==="blocked"} onClick={()=>choose("basic")}>Basic statistics only</button><button className="border border-slate-500 rounded-md px-3 py-2 disabled:opacity-50" type="button" disabled={choice==="blocked"} onClick={()=>choose("allow")}>Enable detailed analytics</button></div>
  </section>;
 }

@@ -1,6 +1,8 @@
 import type { NextRequest } from "next/server";
 import { authorizeWebsiteAdmin, PRIVATE_HEADERS } from "@/lib/website-admin-auth";
 import { readEngagement,readEnquiries,reportDays } from "@/lib/website-data";
+import { readAnonymousUsage } from "@/lib/anonymous-usage-storage";
+import { summarizeUsage } from "@/lib/anonymous-usage";
 import { summarizeEngagement } from "@/lib/website-analytics";
 import { renderDashboard,renderAdminNotice } from "@/lib/website-dashboard";
 export const runtime="nodejs";
@@ -18,8 +20,9 @@ export async function GET(request:NextRequest){
  const cached=cache.get(days);
  if(cached&&Date.now()-cached.at<30000)return html(renderDashboard(cached.input));
  const dates=reportDays(days);
- const [engagement,enquiries]=await Promise.allSettled([readEngagement(dates),readEnquiries()]);
- const input:Input={days,report:null,records:null};
+ const [engagement,enquiries,usage]=await Promise.allSettled([readEngagement(dates),readEnquiries(),readAnonymousUsage(dates)]);
+ const input:Input={days,report:null,records:null,usage:null};
+ if(usage.status==="fulfilled"){input.usage=summarizeUsage(usage.value.rows,dates);if(usage.value.failures)input.usageWarning="Some daily usage rollups could not be read; counts may be incomplete.";}else{input.usageWarning="Anonymous statistics storage is temporarily unavailable.";console.error("Anonymous usage read failed");}
  if(engagement.status==="fulfilled"){
   input.report=summarizeEngagement(engagement.value.results,dates);
   if(engagement.value.truncated||engagement.value.failures)input.analyticsWarning="Some records could not be included or the report reached its size limit; totals may be incomplete.";
