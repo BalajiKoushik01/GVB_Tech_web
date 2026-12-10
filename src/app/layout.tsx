@@ -5,6 +5,7 @@ import "./globals.css";
 import "./premium.css";
 import "./refinement.css";
 import "./improvements.css";
+import "./mobile.css";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { MagneticInteractions } from "@/components/ui/MagneticInteractions";
 import { Header } from "@/components/layout/Header";

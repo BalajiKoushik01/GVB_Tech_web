@@ -1,0 +1,82 @@
+/* Public navigation and phone layouts. Match the original homepage, not tool-specific colors. */
+.gvb-site-header { --gvb-header-height: 82px; }
+.gvb-header-inner { height: var(--gvb-header-height); }
+.gvb-site-header :is(a, button):focus-visible {
+  outline: 2px solid var(--gvb-accent-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .gvb-site-header { --gvb-header-height: 68px; }
+  .gvb-site-header .gvb-desktop-nav,
+  .gvb-site-header .gvb-header-cta { display: none; }
+  .gvb-site-header .gvb-menu-toggle { display: flex; }
+  .gvb-mobile-nav.open {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--gvb-header-height));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: var(--gvb-hero-navy);
+    border-bottom: 1px solid var(--gvb-line);
+    padding: 8px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .gvb-mobile-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 8px 12px;
+    color: var(--gvb-on-dark);
+    border-bottom: 1px solid var(--gvb-line);
+    font-size: 16px;
+  }
+  .gvb-mobile-nav a[aria-current="page"] {
+    background: var(--gvb-panel);
+    color: var(--gvb-accent-light);
+    border-inline-start: 3px solid currentColor;
+    padding-inline-start: 9px;
+  }
+  .gvb-mobile-nav a:last-child {
+    margin-top: 10px;
+    border-radius: 7px;
+    background: var(--gvb-ice);
+    color: var(--gvb-ink-on-paper);
+    font-weight: 650;
+  }
+}
+
+@media (max-width: 600px) {
+  html { scroll-padding-top: 82px; }
+  .gvb-shell { width: calc(100% - 32px); }
+  .gvb-premium .gvb-hero-grid { gap: 24px; padding-block: 36px 32px; }
+  .gvb-premium .gvb-hero h1 { font-size: clamp(2rem, 9.4vw, 3.45rem); }
+  .gvb-hero .gvb-lede { margin-top: 18px !important; }
+  .gvb-hero-note { display: block; line-height: 1.6; }
+  .gvb-hero-note .gvb-note-line { display: none; }
+  .gvb-hero .gvb-actions,
+  .gvb-shop-hero .gvb-actions { gap: 8px; margin-top: 22px; }
+  :is(.gvb-hero, .gvb-shop-hero) .gvb-actions > .gvb-btn { flex: 1 1 14rem; text-align: center; }
+  .gvb-guide { scroll-margin-top: 10px; }
+  .gvb-guide-option { font-size: 13px; line-height: 1.35; }
+  .gvb-guide :is(.gvb-guide-primary, .gvb-guide-secondary, .gvb-guide-reset),
+  .gvb-practice-nav a, .gvb-insights-filters button, .gvb-work-filters button,
+  .gvb-back-to-top, .markets-back { min-height: 44px; }
+  .gvb-guide-reset { min-width: 44px; }
+  .gvb-guide-action textarea,
+  .gvb-insights-controls input,
+  .gvb-estimator-field input,
+  .gvb-contact-editorial :is(input, select, textarea),
+  .markets-filters :is(input, select) { font-size: 16px; }
+  .gvb-insights-controls, .gvb-insights-controls > *, .gvb-estimator-columns > *,
+  .gvb-longread-layout > *, .markets-filters > *, .markets-feature > * { min-width: 0; }
+  .gvb-contact-editorial, .gvb-longread-body, .markets-article { overflow-wrap: anywhere; }
+  .gvb-back-to-top { bottom: max(15px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 390px) {
+  .gvb-guide-options { grid-template-columns: minmax(0, 1fr); }
+}
