@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { reportWebsiteAction } from "@/components/analytics/WebsiteEngagement";
-import { ArrowRight, ArrowUpRight, Check, Clipboard, Mail, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Clipboard, Mail, RotateCcw } from "lucide-react";
 
 const needs = [
   {
@@ -61,7 +61,7 @@ export function AdaptiveGlobe(){
     <p className="gvb-guide-subtitle">Choose the problem that sounds most familiar. We’ll suggest a sensible place to begin.</p>
     <div className="gvb-guide-options" role="group" aria-label="Select a business challenge">
       {needs.map((need,index)=><button key={need.id} type="button" data-gvb-action="guide_choice" className={`gvb-guide-option ${index===chosen?"is-selected":""}`} aria-pressed={chosen===index} onClick={()=>{setChosen(index);setCopied(false);}}>
-        <span className="gvb-guide-option-num">0{index+1}</span><span>{need.label}</span><ArrowUpRight size={16} aria-hidden="true"/>
+        <span className="gvb-guide-option-num">0{index+1}</span><span>{need.label}</span><span className="gvb-guide-selection" aria-hidden="true">{index===chosen&&<Check size={16}/>}</span>
       </button>)}
     </div>
     <div className="gvb-guide-result" aria-live="polite">
