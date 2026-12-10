@@ -183,3 +183,5 @@
 .gvb-careers-editorial .tracking-widest{letter-spacing:.065em}
 .gvb-careers-editorial .rounded-\[4rem\]{border-radius:18px}
 .gvb-contact-editorial a:focus-visible,.gvb-careers-editorial a:focus-visible{outline:2px solid #a0def2;outline-offset:3px}
+
+.gvb-insights-date{display:block;color:var(--gvb-muted-on-paper);font-size:.875rem;margin-bottom:12px}

@@ -66,3 +66,8 @@
 .gvb-longread-end .gvb-btn-quiet{color:#1e4155;border-color:#8da7b5}
 @media(max-width:1000px){.gvb-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.gvb-discover-grid{grid-template-columns:1fr}.gvb-discover-grid .gvb-resource-link{min-height:220px}.gvb-discovery{padding:48px 0 56px}}
+
+.gvb-estimator-actions{flex-wrap:wrap}
+.gvb-estimator-actions button:disabled{opacity:.55;cursor:not-allowed}
+.gvb-estimator .gvb-estimator-error{color:#8c3127;font-weight:650;margin-top:8px}
+.gvb-estimator-feedback{font-size:.875rem;color:var(--gvb-muted-on-paper);margin-top:10px}

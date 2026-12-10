@@ -469,3 +469,5 @@ input,textarea,[contenteditable="true"]{cursor:text}
 .gvb-premium .gvb-btn-quiet{border-color:#8ba6b879}
 .gvb-premium .gvb-btn-primary:hover{background:#f0f5f7}
 @media(prefers-reduced-motion:reduce){.liquid-glass,.liquid-glass:hover{transition:none;transform:none}}
+
+.gvb-shop-hero{background:var(--gvb-dark-wash)}

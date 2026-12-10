@@ -9,12 +9,12 @@ export default function BlogPage() {
   return <div className="gvb-journal">
     <div className="gvb-shell">
       <header className="gvb-journal-intro">
-        <p className="gvb-label">THE JOURNAL / FIELD NOTES</p>
-        <h1>Useful thinking.<br/><span>Without the jargon.</span></h1>
-        <p>Working notes on software, automation and analytics: what to ask before investing, where projects go wrong and how to judge whether an approach is worth pursuing.</p>
+        <p className="gvb-label">GVB JOURNAL</p>
+        <h1>Software, data and automation</h1>
+        <p>Read about choosing what to automate, checking whether an AI tool is working, and making reports people can use.</p>
       </header>
       <InsightsExplorer />
-      <footer className="gvb-journal-footer"><BookOpen size={23}/><p>Questions about a workflow or a technical decision? We welcome conversations grounded in a real problem.</p><Link href="/contact">Discuss a problem <ArrowUpRight size={17}/></Link></footer>
+      <footer className="gvb-journal-footer"><BookOpen size={23}/><p>Working through a similar problem? Tell us where you’re stuck.</p><Link href="/contact">Discuss a problem <ArrowUpRight size={17}/></Link></footer>
     </div>
   </div>;
 }

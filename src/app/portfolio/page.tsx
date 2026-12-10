@@ -9,7 +9,7 @@ export default function PortfolioPage(){
  const selected=category==="All"?studies:studies.filter(s=>s.category===category);
  return <div className="gvb-work">
   <header className="gvb-shell gvb-work-head">
-    <p className="gvb-label">SELECTED TECHNICAL WORK</p><h1>Show the work.<br/><em>Explain the decisions.</em></h1>
+    <p className="gvb-label">SELECTED TECHNICAL WORK</p><h1>Projects and prototypes</h1>
     <p>This collection includes our own live website alongside prototypes, research and engineering experiments. It is not a list of commissioned client engagements. Each entry links to the available source and identifies limitations that matter.</p>
   </header>
   <section className="gvb-shell gvb-work-section" aria-label="Project collection">
@@ -25,6 +25,6 @@ export default function PortfolioPage(){
     <div className="gvb-work-open">Read project notes <ArrowUpRight size={18}/></div>
    </Link>)}</div>
   </section>
-  <section className="gvb-shell gvb-work-footer"><div><p className="gvb-label">WHY THESE EXAMPLES?</p><h2>Technical detail is more useful than a claim without context.</h2><p>These notes explain what the code explores, where the important decisions sit and which assumptions remain untested. Where we cannot verify a result, we do not present one.</p></div><a href="https://github.com/BalajiKoushik01" target="_blank" rel="noopener noreferrer">Explore GitHub repositories <Github size={18}/><ArrowRight size={16}/></a></section>
+  <section className="gvb-shell gvb-work-footer"><div><p className="gvb-label">WHY THESE EXAMPLES?</p><h2>What each project note covers</h2><p>These notes explain what the code explores, where the important decisions sit and which assumptions remain untested. Where we cannot verify a result, we do not present one.</p></div><a href="https://github.com/BalajiKoushik01" target="_blank" rel="noopener noreferrer">Explore GitHub repositories <Github size={18}/><ArrowRight size={16}/></a></section>
  </div>;
 }

@@ -59,3 +59,51 @@ test("mobile navigation reaches themed pages without horizontal overflow", async
   await expect(nav).not.toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("calculator accepts typed decimals, rejects invalid drafts, and exports the estimate", async ({ page }) => {
+  await page.goto("/tools/workflow-estimator");
+  const hours = page.getByLabel("Hours per person, each week");
+  const download = page.getByRole("button", { name: "Download scenario" });
+  await hours.fill("");
+  await expect(download).toBeDisabled();
+  await hours.pressSequentially("2.5");
+  await expect(hours).toHaveValue("2.5");
+  await expect(page.locator(".gvb-estimator-primary strong")).toHaveText("180");
+  await expect(download).toBeEnabled();
+  const event = page.waitForEvent("download");
+  await download.click();
+  expect((await event).suggestedFilename()).toBe("gvb-workflow-estimate.txt");
+  await page.getByRole("button", {name:"Reset"}).click();
+  await expect(hours).toHaveValue("4");
+  await expect(page.locator(".gvb-estimator-primary strong")).toHaveText("288");
+});
+
+test("journal search and all published article URLs work", async ({ page, request }) => {
+  await page.goto("/blog");
+  const articles=page.locator("a.gvb-insights-article");
+  const links=await articles.evaluateAll(elements=>elements.map(element=>element.getAttribute("href")!));
+  expect(links.length).toBeGreaterThan(4);
+  for(const href of links){
+    const response=await request.get(href);
+    expect(response.status(),href).toBe(200);
+    expect(await response.text()).toContain('class="gvb-longread"');
+  }
+  await page.getByRole("searchbox",{name:"Search articles"}).fill("website, enquiries");
+  await expect(articles.first()).toContainText(/qualified enquiries/i);
+  await articles.first().click();
+  await expect(page.getByRole("heading",{level:1})).toContainText(/qualified enquiries/i);
+  await page.getByRole("navigation",{name:"On this page"}).getByRole("link").first().click();
+  await expect(page).toHaveURL(/#section-1$/);
+  await page.getByRole("link",{name:"All articles"}).click();
+  await expect(page).toHaveURL(/\/blog$/);
+});
+
+test("market edition uses real publication details instead of an illustrative chart", async ({page})=>{
+  await page.goto("/markets");
+  await expect(page.locator(".markets-edition-note time")).toBeVisible();
+  await expect(page.locator(".markets-edition-note")).toContainText("not a live quote feed");
+  await expect(page.locator(".markets-feature svg.lucide-arrow-up-right")).toBeVisible();
+  await page.locator(".markets-feature").click();
+  await expect(page).toHaveURL(/\/markets\/[a-z0-9-]+$/);
+  await expect(page.locator(".markets-article h1")).toBeVisible();
+});
