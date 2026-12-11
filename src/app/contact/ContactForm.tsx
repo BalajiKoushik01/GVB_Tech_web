@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { PublicMasthead } from "@/components/layout/PublicMasthead";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { contactChannels } from "@/lib/contact-channels";
 import React, { useState, useRef } from "react";
@@ -73,14 +74,11 @@ export default function ContactForm({initialService}:{initialService:string}) {
     };
 
     return (
-        <div className="gvb-contact-editorial">
-            <section className="gvb-shell gvb-contact-page" aria-labelledby="contact-title">
-                <div className="gvb-contact-heading">
-                    <p className="gvb-eyebrow"><span className="gvb-dot" />Contact GVB Tech</p>
-                    <h1 id="contact-title">Discuss your <span>project.</span></h1>
-                    <p>Tell us what you want to improve and where you’re getting stuck. A short description is enough to get started.</p>
-                    <a className="gvb-contact-mobile-chat" href={contactChannels.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon width="19" height="19" />Chat on WhatsApp<ArrowUpRight size={15} aria-hidden="true"/></a>
-                </div>
+        <div className="gvb-contact-editorial gvb-public-page">
+            <PublicMasthead label="Contact GVB Tech" title="Discuss your" accent="project." description="Tell us what you want to improve and where you’re getting stuck. A short description is enough to get started.">
+                <a className="gvb-contact-mobile-chat" href={contactChannels.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon width="19" height="19" />Chat on WhatsApp<ArrowUpRight size={15} aria-hidden="true"/></a>
+            </PublicMasthead>
+            <div className="gvb-shell gvb-public-body">
 
                 <div className="gvb-contact-grid">
                     <section className="gvb-contact-panel gvb-contact-form-panel" aria-labelledby="enquiry-title">
@@ -157,7 +155,7 @@ export default function ContactForm({initialService}:{initialService:string}) {
                         <div className="gvb-contact-location"><MapPin size={18} aria-hidden="true"/><div><strong>Based in Andhra Pradesh</strong><p>Madanapalle, India</p></div></div>
                     </aside>
                 </div>
-            </section>
+            </div>
         </div>
     );
 }

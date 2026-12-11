@@ -1,3 +1,4 @@
+import { PublicMasthead } from "@/components/layout/PublicMasthead";
 import { servicePages } from "@/lib/service-pages";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -59,14 +60,12 @@ const questions = [
 ];
 
 export default function ServicesPage() {
- return <div className="gvb-practice">
+ return <div className="gvb-practice gvb-public-page">
+  <PublicMasthead label="GVB Expertise" title="Software, AI and" accent="automation." description="Explore where each service fits and what we work out with you before development begins.">
+    <Link href="/#project-guide" className="gvb-public-action">Find your starting point <ArrowRight size={16} aria-hidden="true"/></Link>
+    <Link href="/contact" className="gvb-public-action is-quiet">Discuss a project <ArrowRight size={16} aria-hidden="true"/></Link>
+  </PublicMasthead>
   <div className="gvb-shell">
-   <header className="gvb-practice-hero">
-    <p className="gvb-label">SERVICES / WHAT WE CAN HELP WITH</p>
-    <h1>Software, AI &amp; automation<br/><span>services for businesses.</span></h1>
-    <p>Software is useful when it improves a real task. Here are the areas we work in, when they make sense, and the first things worth getting clear before development.</p>
-    <div className="gvb-practice-actions"><Link href="/#project-guide" className="gvb-btn gvb-btn-primary">Find your starting point <ArrowUpRight size={17}/></Link><Link href="/contact" className="gvb-btn gvb-btn-quiet">Discuss a project <ArrowRight size={17}/></Link></div>
-   </header>
    <nav className="gvb-practice-nav" aria-label="Jump to a service">
     {services.map(s=><a key={s.id} href={"#"+s.id}><span>{s.index}</span>{s.name}</a>)}
    </nav>

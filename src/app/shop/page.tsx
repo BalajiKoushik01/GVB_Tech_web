@@ -1,48 +1,35 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowUpRight, ShoppingBag, ShieldCheck, Images, PackageCheck } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Images, PackageCheck, ShieldCheck } from "lucide-react";
+import { PublicMasthead } from "@/components/layout/PublicMasthead";
 
-export const metadata=pageMetadata("/shop","GVB Saree Store & Textile Technology","Explore the GVB Saree Store project and its customer collection from GVB Tech Solutions.");
+export const metadata=pageMetadata("/shop","GVB Saree Store & Textile Technology","Explore the GVB Saree Store and browse the customer collection from GVB Tech Solutions.");
 
-const shopUrl = "https://gvb-saree-store.satinycornbread2.chatgpt.site/";
-const adminUrl = "https://saree-finder-by-gvb.satinycornbread2.chatgpt.site/shop-admin.html";
+const shopUrl="https://gvb-saree-store.satinycornbread2.chatgpt.site/";
+const adminUrl="https://saree-finder-by-gvb.satinycornbread2.chatgpt.site/shop-admin.html";
+const guide=[
+  {icon:Images,title:"Browse the collection",text:"Look through the photos and note the reference on any design you like."},
+  {icon:PackageCheck,title:"Ask about a design",text:"Share its product reference so the shop can confirm price, availability and delivery."},
+  {icon:ShieldCheck,title:"Inventory tools",text:"Shop staff use a separate sign-in to manage stock and enquiries."},
+];
 
 export default function SareeStorePage() {
-  return (
-    <div className="gvb-premium">
-      <section className="gvb-section gvb-shop-hero" style={{paddingTop:"clamp(70px,9vw,132px)",paddingBottom:"clamp(60px,8vw,92px)"}}>
-        <div className="gvb-shell">
-          <p className="gvb-eyebrow"><span className="gvb-dot"/>GVB TEXTILES</p>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:"clamp(25px,5vw,74px)",alignItems:"center"}}>
-            <div>
-              <h1 style={{fontSize:"clamp(44px,7vw,84px)",lineHeight:1.02,letterSpacing:"-.05em",margin:"12px 0 22px"}}>GVB Saree <span style={{color:"var(--gvb-accent-light)"}}>Store.</span></h1>
-              <p className="gvb-lede">Browse saree designs and ask us about availability, pricing and delivery.</p>
-              <div className="gvb-actions">
-                <a className="gvb-btn gvb-btn-primary" href={shopUrl}>Open saree collection <ArrowUpRight size={18}/></a>
-                <Link className="gvb-btn gvb-btn-quiet" href="/portfolio">Explore our technology</Link>
-              </div>
-            </div>
-            <div style={{background:"var(--gvb-panel)",padding:"clamp(20px,4vw,36px)",border:"1px solid var(--gvb-line)",borderRadius:20}}>
-              <p style={{fontSize:12,textTransform:"uppercase",letterSpacing:".15em",color:"var(--gvb-accent-light)"}}>THE COLLECTION</p>
-              <ShoppingBag color="var(--gvb-accent-light)" size={47} aria-hidden="true" style={{margin:"20px 0"}}/>
-              <h2 style={{fontSize:28,marginBottom:12}}>Find a saree</h2>
-              <p style={{color:"var(--gvb-muted)",lineHeight:1.7}}>Open the collection to see photos and product references. Use the reference when you ask about a design.</p>
-              <a href={shopUrl} style={{display:"inline-flex",alignItems:"center",gap:8,marginTop:22,color:"var(--gvb-ice)",fontWeight:700}}>Visit the collection <ArrowUpRight size={17}/></a>
-            </div>
-          </div>
+  return <div className="gvb-public-page">
+    <PublicMasthead label="GVB Textiles" title="GVB Saree" accent="Store." description="Browse saree designs and ask us about availability, pricing and delivery.">
+      <a className="gvb-public-action" href={shopUrl}>Open saree collection <ArrowUpRight size={17} aria-hidden="true"/></a>
+      <Link className="gvb-public-action is-quiet" href="/portfolio">Explore our technology <ArrowRight size={17} aria-hidden="true"/></Link>
+    </PublicMasthead>
+    <div className="gvb-shell gvb-public-body">
+      <section className="gvb-public-section" aria-labelledby="shopping-heading">
+        <h2 className="gvb-public-section-title" id="shopping-heading">How to shop</h2>
+        <div className="gvb-public-card-grid">
+          {guide.map(({icon:Icon,title,text})=><article className="gvb-public-card" key={title}><Icon size={25} aria-hidden="true"/><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </section>
-      <section className="gvb-section" style={{paddingTop:0}}>
-        <div className="gvb-shell">
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,260px),1fr))",gap:16}}>
-            {[{icon:Images,title:"Saree photos",text:"Look through the available photos and shortlist the designs you like."},{icon:PackageCheck,title:"Order requests",text:"Share the product reference so the shop can confirm availability, price and delivery."},{icon:ShieldCheck,title:"Inventory tools",text:"Staff use a separate sign-in to manage stock and enquiries."}].map(({icon:Icon,title,text})=><article key={title} style={{border:"1px solid var(--gvb-line)",borderRadius:14,padding:23,background:"var(--gvb-navy)"}}><Icon size={28} color="var(--gvb-accent-light)" aria-hidden="true"/><h2 style={{fontSize:21,margin:"14px 0 9px"}}>{title}</h2><p style={{color:"var(--gvb-muted)",fontSize:15,lineHeight:1.65}}>{text}</p></article>)}
-          </div>
-          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:20,flexWrap:"wrap",marginTop:36,padding:"22px 0",borderTop:"1px solid var(--gvb-line)"}}>
-            <div><h2 style={{fontSize:22}}>Inventory administration</h2><p style={{color:"var(--gvb-muted)",lineHeight:1.6,marginTop:6}}>For authorized staff only. Sign in with your approved account.</p></div>
-            <a className="gvb-btn gvb-btn-quiet" href={adminUrl}>Admin sign-in <ArrowUpRight size={17}/></a>
-          </div>
-        </div>
+      <section className="gvb-public-section gvb-public-panel-row" aria-labelledby="shop-staff-heading">
+        <div><h2 className="gvb-public-section-title" id="shop-staff-heading">Inventory administration</h2><p>For authorized shop staff only.</p></div>
+        <a className="gvb-public-inline-cta" href={adminUrl}>Admin sign-in <ArrowUpRight size={17} aria-hidden="true"/></a>
       </section>
     </div>
-  );
+  </div>;
 }

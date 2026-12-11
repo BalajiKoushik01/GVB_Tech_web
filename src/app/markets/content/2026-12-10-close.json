@@ -1,0 +1,16 @@
+{
+  "slug": "2026-12-10-close",
+  "date": "2026-12-10",
+  "publishedAt": "2026-12-11T14:56:00+05:30",
+  "category": "Closing bell",
+  "title": "Thursday close: Nifty fell 0.94% and Sensex lost 673 points",
+  "summary": "On 10 December the Nifty 50 finished at 25,719.45 and the Sensex at 83,839.77. The sell-off followed the US Federal Reserve’s move to raise rates.",
+  "sections": [
+    {"heading":"The close","body":"The Nifty lost 243.90 points, or 0.94%. The Sensex declined 672.68 points, or 0.80%."},
+    {"heading":"What traders were watching","body":"The prospect of US rates staying higher was a concern for equity investors. Indian IT shares, which are sensitive to the outlook for US spending, also fell on Thursday."}
+  ],
+  "sources": [
+    {"name":"NDTV Profit: Thursday closing figures in the 11 December morning brief","url":"https://www.ndtvprofit.com/markets/stock-market-today-all-you-need-to-know-going-into-trade-on-dec-11-12447100"},
+    {"name":"Reuters: Thursday declines and the Fed move","url":"https://www.reuters.com/world/india/indian-shares-set-open-lower-us-rate-worries-weigh-ai-unwind-drags-asia-2026-12-11/"}
+  ]
+}

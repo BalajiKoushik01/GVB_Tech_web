@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [{source:"/brochure", destination:"/about", permanent:true}];
+  },
   async headers() {
     return [
       {

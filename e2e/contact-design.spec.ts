@@ -29,8 +29,8 @@ test("contact matches the original homepage colors and has a visible mobile What
     const paper = await page.locator(".gvb-guide").evaluate(el=>getComputedStyle(el).backgroundColor);
     await page.setViewportSize({width:320,height:720});
     await page.goto("/contact");
-    await expect(page.locator(".gvb-contact-editorial")).toHaveCSS("background-color",hero);
-    await expect(page.locator("#contact-title span")).toHaveCSS("color",headingAccent);
+    await expect(page.locator(".gvb-public-masthead")).toHaveCSS("background-color",hero);
+    await expect(page.locator(".gvb-public-masthead h1 em")).toHaveCSS("color",headingAccent);
     await expect(page.locator(".gvb-contact-form-panel")).toHaveCSS("background-color",paper);
     await expect(page.getByRole("heading",{name:"Send a project enquiry"})).toHaveCSS("color","rgb(11, 26, 48)");
     await expect(page.locator(".gvb-contact-mobile-chat")).toBeInViewport();

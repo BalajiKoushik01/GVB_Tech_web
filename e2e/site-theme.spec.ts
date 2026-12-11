@@ -35,19 +35,15 @@ test("desktop sections use the same homepage paper and ink", async ({ page }) =>
     ["/blog", ".gvb-journal", paper],
     ["/tools/workflow-estimator", ".gvb-estimator", paper],
     ["/tools/weavecore", ".studio", paper],
-    ["/markets", ".markets-page", ink],
-    ["/brochure", ".gvb-brochure-page", ink],
-    ["/shop", ".gvb-premium", ink],
+    ["/markets", ".markets-page", paper],
+    ["/shop", ".gvb-public-page", paper],
     ["/predictor", ".apex-page-wrapper", ink],
   ];
   for (const [path, selector, color] of pages) {
     await page.goto(path);
     await expect(page.locator(selector)).toHaveCSS("background-color", color);
   }
-  await page.goto("/contact");
-  await expect(page.locator(".gvb-contact-editorial")).toHaveCSS("background-color", "rgb(12, 25, 40)");
-  await page.goto("/careers");
-  await expect(page.locator(".gvb-careers-editorial")).toHaveCSS("background-image", /132e55|19, 46, 85/);
+
 });
 test("mobile navigation reaches themed pages without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -102,7 +98,7 @@ test("market edition uses real publication details instead of an illustrative ch
   await page.goto("/markets");
   await expect(page.locator(".markets-edition-note time")).toBeVisible();
   await expect(page.locator(".markets-edition-note")).toContainText("not a live quote feed");
-  await expect(page.locator(".markets-feature svg.lucide-arrow-up-right")).toBeVisible();
+  await expect(page.locator(".markets-feature svg.lucide-arrow-right")).toBeVisible();
   await page.locator(".markets-feature").click();
   await expect(page).toHaveURL(/\/markets\/[a-z0-9-]+$/);
   await expect(page.locator(".markets-article h1")).toBeVisible();

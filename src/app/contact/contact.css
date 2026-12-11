@@ -1,27 +1,4 @@
-/* The original GVB home palette: slate navy outside, Project Guide paper inside. */
-.gvb-contact-editorial {
-  background: var(--gvb-hero-navy);
-  color: var(--gvb-on-dark);
-  padding-block: clamp(36px, 6vw, 84px) clamp(55px, 8vw, 112px);
-}
-.gvb-contact-heading { margin-bottom: clamp(26px, 4vw, 45px); }
-.gvb-contact-heading .gvb-eyebrow { margin-bottom: 15px !important; }
-.gvb-contact-heading h1 {
-  max-width: 18ch;
-  font-size: clamp(2.3rem, 6vw, 5.35rem);
-  font-weight: 630;
-  line-height: 1.07;
-  letter-spacing: -.06em;
-}
-.gvb-contact-heading h1 span { color: var(--gvb-accent-light); }
-.gvb-contact-heading > p:not(.gvb-eyebrow) {
-  max-width: 55ch;
-  margin-top: 16px;
-  color: var(--gvb-hero-muted);
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  line-height: 1.65;
-}
-.gvb-contact-mobile-chat { display: none; }
+/* Contact cards on the shared public canvas. */
 .gvb-contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -139,7 +116,7 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    margin-top: 9px;
+    margin-top: -7px;
     color: var(--gvb-accent-light);
     font-size: .94rem;
     font-weight: 650;

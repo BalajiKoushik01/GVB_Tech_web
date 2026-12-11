@@ -1,24 +1,23 @@
 import { expect, test } from "@playwright/test";
 
-test("the original homepage colors carry through to Markets and the Saree Shop", async ({ page }) => {
+test("all public main tabs use the old homepage's navy opening and light paper content", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".gvb-hero")).toHaveCSS("background-color", "rgb(12, 25, 40)");
   await expect(page.locator(".gvb-hero h1 span")).toHaveCSS("color", "rgb(180, 217, 238)");
   await expect(page.locator(".gvb-guide")).toHaveCSS("background-color", "rgb(245, 244, 239)");
-  await expect(page.locator('.gvb-resources[aria-labelledby="latest-gvb-title"]')).toHaveCSS("background-color", "rgb(232, 237, 241)");
-  await page.goto("/markets");
-  await expect(page.locator(".markets-masthead h1 em")).toHaveCSS("color", "rgb(180, 217, 238)");
-  await expect(page.locator(".markets-page")).toHaveCSS("background-image", /rgb\(12, 25, 40\)/);
-  await page.goto("/shop");
-  await expect(page.locator(".gvb-shop-hero")).toHaveCSS("background-color", "rgb(12, 25, 40)");
-  await expect(page.locator(".gvb-shop-hero h1 span")).toHaveCSS("color", "rgb(180, 217, 238)");
+  for (const path of ["/services","/portfolio","/about","/blog","/markets","/careers","/shop","/contact"]) {
+    await page.goto(path);
+    await expect(page.locator(".gvb-public-masthead"),path).toHaveCSS("background-color","rgb(12, 25, 40)");
+    await expect(page.locator(".gvb-public-masthead h1 em"),path).toHaveCSS("color","rgb(180, 217, 238)");
+    await expect(page.locator(".gvb-public-page"),path).toHaveCSS("background-color","rgb(239, 244, 251)");
+  }
 });
 
 test("public routes fit narrow phones at 320, 390 and 430 pixels", async ({ page }) => {
   test.setTimeout(90000);
   for (const width of [320, 390, 430]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/","/services","/portfolio","/about","/blog","/markets","/shop","/tools/workflow-estimator","/contact","/careers","/brochure"]) {
+    for (const path of ["/","/services","/portfolio","/about","/blog","/markets","/shop","/tools/workflow-estimator","/contact","/careers"]) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
       await expect(page.locator("h1").first(), path).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${width}px`).toBeLessThanOrEqual(width);

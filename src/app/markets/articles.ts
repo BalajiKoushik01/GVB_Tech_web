@@ -24,3 +24,8 @@ export function getMarketArticles(): MarketArticle[] {
 export function formatMarketDate(date:string) {
   return new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(date.length===10?date+"T12:00:00+05:30":date));
 }
+
+export function formatMarketPublication(date:string) {
+  const f = new Intl.DateTimeFormat("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"});
+  return formatMarketDate(date) + " · " + f.format(new Date(date)) + " IST";
+}

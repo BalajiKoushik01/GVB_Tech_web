@@ -1,0 +1,16 @@
+{
+  "slug": "2026-12-11-afternoon",
+  "date": "2026-12-11",
+  "publishedAt": "2026-12-11T14:57:00+05:30",
+  "category": "Market pulse",
+  "title": "Nifty crosses 25,900 as Indian shares recover from a weak open",
+  "summary": "At 2:19 pm IST on 11 December, the Nifty 50 was at 25,934.20 and the Sensex at 84,645.70. Both turned higher after opening in the red. These are intraday figures, not closing levels.",
+  "sections": [
+    {"heading":"Where the benchmarks were at 2:19 pm","body":"Financial Express reported the Nifty up 0.83% and the Sensex up 0.96% versus Thursday’s close. Reuters had reported both benchmarks close to flat at 10:02 am IST."},
+    {"heading":"What changed from the morning","body":"Reuters reported weakness in technology and metals earlier in the session. In the afternoon, Financial Express reported gains in Tata Motors Passenger Vehicles, Axis Bank and Asian Paints."}
+  ],
+  "sources": [
+    {"name":"Financial Express: 2:22 pm update, with index levels as of 2:19 pm IST","url":"https://www.financialexpress.com/market/sensex-nifty-live-updates-nikkei-kospi-nasdaq-us-markets-asia-gold-silver-rate-crude-oil-dow-ai-nvidia-stock-market-updates-4407049/"},
+    {"name":"Reuters: morning benchmark and sector coverage","url":"https://www.reuters.com/world/india/indian-shares-set-open-lower-us-rate-worries-weigh-ai-unwind-drags-asia-2026-12-11/"}
+  ]
+}

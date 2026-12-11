@@ -3,8 +3,7 @@ import { getMarketArticles,formatMarketDate } from "./markets/articles";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AdaptiveGlobe } from "@/components/experience/AdaptiveGlobe";
-import Image from "next/image";
-import { ArrowUpRight, ArrowRight, Download, Layers3, Workflow, BrainCircuit, ChartNoAxesCombined, MonitorSmartphone, Compass, Check, FileText, BookOpen, PanelsTopLeft, Newspaper } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Layers3, Workflow, BrainCircuit, ChartNoAxesCombined, MonitorSmartphone, Compass, BookOpen, PanelsTopLeft, Newspaper } from "lucide-react";
 export const metadata=pageMetadata("/","Custom Software & Business Automation in India","GVB Tech Solutions in Andhra Pradesh builds custom software, workflow automation, AI systems, dashboards and websites. Explore our free tools or discuss a project.");
 const capabilities = [
   {href:"/services/custom-software-development",number:"01",title:"Custom software",icon:Layers3,description:"Purpose-built applications, internal platforms and business tools designed around the way your teams work."},
@@ -69,12 +68,6 @@ export default function Home() {
     </div>
    </section>
    <section className="gvb-first-conversation" aria-labelledby="gvb-first-conversation-title"><div className="gvb-shell gvb-first-conversation-grid"><div><p className="gvb-label">BEFORE OUR FIRST CALL</p><h2 id="gvb-first-conversation-title">Three useful things to bring to the table.</h2><p>You do not need a formal requirements document. The most productive starting point is an accurate description of the work as it happens today.</p><Link href="/#project-guide">Use the project guide</Link></div><ol><li><span>01</span><div><h3>Where does the work slow down?</h3><p>Describe the task, how frequently it happens and where people repeat, wait or correct information.</p></div></li><li><span>02</span><div><h3>Who needs the result?</h3><p>Identify the people doing the work, the systems they use and who should review important decisions.</p></div></li><li><span>03</span><div><h3>What would improvement look like?</h3><p>Faster turnaround, fewer corrections or clearer visibility are better measures than a list of new features.</p></div></li></ol></div></section>
-   <section className="gvb-section gvb-brochure-highlight" id="company-profile">
-    <div className="gvb-shell gvb-profile-layout">
-     <div className="gvb-profile-cover"><div className="gvb-profile-cover-inner"><Image src="/logo_icon.png" width={65} height={65} alt="GVB Tech Solutions mark"/><span>GVB TECH SOLUTIONS</span><div className="gvb-cover-heading">Technology,<br/>built around<br/>your business.</div><small>COMPANY PROFILE / 2026</small></div></div>
-     <div className="gvb-profile-info"><p className="gvb-label">THE COMPANY PROFILE</p><h2>Download the GVB company profile</h2><p>Explore our capabilities, approach and business applications in our eight-page corporate profile.</p><div className="gvb-profile-facts"><span><Check size={18}/> Eight-page A4 profile</span><span><Check size={18}/> Services & methodology</span><span><Check size={18}/> Company information</span></div><div className="gvb-actions"><Link href="/brochure" className="gvb-btn gvb-btn-primary"><FileText size={18}/> View brochure</Link><a className="gvb-btn gvb-btn-quiet" href="https://drive.google.com/uc?export=download&id=139HAqHJck3BBY9ShZZQOoPLYjjSOi8LH" target="_blank" rel="noopener noreferrer"><Download size={18}/> Download PDF</a></div></div>
-    </div>
-   </section>
    <section className="gvb-section gvb-final">
     <div className="gvb-shell gvb-final-inner"><p className="gvb-label">THE NEXT STEP</p><h2>Tell us about your project</h2><p>Whether it starts with an idea or an operational challenge, we’d love to hear what you are building.</p><Link href="/contact" className="gvb-btn gvb-btn-primary">Talk to us <ArrowUpRight size={18}/></Link><div className="gvb-final-email">Or email <a href="mailto:info@gvbtech.in">info@gvbtech.in</a></div></div>
    </section>

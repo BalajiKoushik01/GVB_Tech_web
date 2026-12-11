@@ -61,7 +61,7 @@ export const servicePages = [
   question:"What do I need to prepare before a discussion?",
   answer:"A short description of what happens today, where the work breaks down and what a useful improvement would look like is enough. Our project guide can help organise those thoughts.",
   related:{path:"/#project-guide",label:"Use the interactive project guide"},
-  second:{path:"/brochure",label:"View our company profile"}
+  second:{path:"/about",label:"Learn about GVB Tech"}
  }
 ] as const;
 export const enquiryChoices=[
