@@ -1,5 +1,5 @@
 import { articles as journalArticles } from "./blog/articles";
-import { getMarketArticles,formatMarketDate } from "./markets/articles";
+import { getMarketArticles,formatMarketPublication } from "./markets/articles";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AdaptiveGlobe } from "@/components/experience/AdaptiveGlobe";
@@ -20,7 +20,11 @@ const process = [
   {n:"04",t:"Improve",d:"We refine the experience around feedback and adoption."}
 ];
 export default function Home() {
- const latestMarket=getMarketArticles()[0],latestJournal=journalArticles[0];
+ const latestMarket = getMarketArticles()[0];
+ const latestJournal = journalArticles.reduce<(typeof journalArticles)[number] | undefined>((latest, article) => {
+   const published = Date.parse(article.publishedAt ?? "");
+   return published > (latest?.publishedAt ? Date.parse(latest.publishedAt) : -Infinity) ? article : latest;
+ }, undefined);
  return <div className="gvb-premium">
    <section className="gvb-hero">
      <div className="gvb-shell gvb-hero-grid">
@@ -47,7 +51,42 @@ export default function Home() {
     {href:"/tools/weavecore",label:"TEXTILE DESIGN",title:"Try WeaveCore",description:"Explore indexed colour editing, repeats and 8-bit BMP export.",icon:Layers3}
    ].map(item=><Link href={item.href} key={item.href} className="gvb-resource-link"><item.icon size={24}/><span>{item.label}</span><h3>{item.title}</h3><p>{item.description}</p><strong>Explore <ArrowUpRight size={17}/></strong></Link>)}
    </div></div></section>
-   <section className="gvb-resources" aria-labelledby="latest-gvb-title"><div className="gvb-shell"><div className="gvb-resources-header"><div><p className="gvb-label">LATEST FROM GVB</p><h2 id="latest-gvb-title">Latest articles and market updates</h2></div><p>Market prices are taken at the time stated in each edition.</p></div><div className="gvb-resource-grid">{latestMarket&&<Link className="gvb-resource-link" href={"/markets/"+latestMarket.slug}><Newspaper size={24}/><span>{latestMarket.category} · {formatMarketDate(latestMarket.date)}</span><h3>{latestMarket.title}</h3><p>{latestMarket.summary}</p><strong>Read market edition <ArrowUpRight size={17}/></strong></Link>}{latestJournal&&<Link className="gvb-resource-link" href={"/blog/"+latestJournal.slug}><BookOpen size={24}/><span>Journal · {latestJournal.publishedAt?formatMarketDate(latestJournal.publishedAt):latestJournal.category}</span><h3>{latestJournal.title}</h3><p>{latestJournal.sections[0][1]}</p><strong>Read journal article <ArrowUpRight size={17}/></strong></Link>}</div></div></section>
+   <section className="gvb-resources" aria-labelledby="latest-gvb-title">
+     <div className="gvb-shell">
+       <div className="gvb-resources-header">
+         <div><p className="gvb-label">LATEST FROM GVB</p><h2 id="latest-gvb-title">Latest articles and market updates</h2></div>
+         <p>Market prices are taken at the time stated in each edition.</p>
+       </div>
+       <div className="gvb-resource-grid">
+         {latestMarket ? (
+           <Link className="gvb-resource-link" href={"/markets/" + latestMarket.slug}>
+             <Newspaper size={24} aria-hidden="true" />
+             <span>{latestMarket.category} · <time dateTime={latestMarket.publishedAt}>{formatMarketPublication(latestMarket.publishedAt)}</time></span>
+             <h3>{latestMarket.title}</h3>
+             <p>{latestMarket.summary}</p>
+             <strong>Read market edition <ArrowUpRight size={17} aria-hidden="true" /></strong>
+           </Link>
+         ) : (
+           <Link className="gvb-resource-link" href="/markets">
+             <h3>Market updates</h3><p>No editions are available yet. Visit Markets for official exchange links.</p>
+           </Link>
+         )}
+         {latestJournal?.publishedAt ? (
+           <Link className="gvb-resource-link" href={"/blog/" + latestJournal.slug}>
+             <BookOpen size={24} aria-hidden="true" />
+             <span>Journal · <time dateTime={latestJournal.publishedAt}>{formatMarketPublication(latestJournal.publishedAt)}</time></span>
+             <h3>{latestJournal.title}</h3>
+             <p>{latestJournal.sections[0][1]}</p>
+             <strong>Read journal article <ArrowUpRight size={17} aria-hidden="true" /></strong>
+           </Link>
+         ) : (
+           <Link className="gvb-resource-link" href="/blog">
+             <h3>GVB Journal</h3><p>No dated articles are available yet. Browse the journal for existing guides.</p>
+           </Link>
+         )}
+       </div>
+     </div>
+   </section>
    <section className="gvb-section gvb-intro" id="approach">
      <div className="gvb-shell gvb-split">
        <div><p className="gvb-label">OUR POINT OF VIEW</p><h2>What’s taking too much time at work?</h2></div>

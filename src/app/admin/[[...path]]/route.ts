@@ -26,13 +26,13 @@ const safeHeaders = {
 function fail(status:number, message:string) {
  return new Response(message, {status, headers:{...safeHeaders,"Content-Type":"text/plain; charset=utf-8"}});
 }
-function relayResponse(upstream:Response) {
+function relayResponse(upstream:Response, fromLogin = false) {
  const headers = new Headers(safeHeaders);
  for (const key of ["content-type","content-disposition","set-cookie","location","retry-after"]) {
   const value = upstream.headers.get(key);
   if (value) {
    if(key==="location"&&!["/admin","/admin/finance"].includes(value)) return fail(502,"Unexpected finance service redirect.");
-   headers.set(key,value);
+   headers.set(key, fromLogin && key === "location" && upstream.status === 303 && value === "/admin/finance" ? "/admin/workspace" : value);
   }
  }
  return new Response(upstream.status===204||upstream.status===304?null:upstream.body,{status:upstream.status,headers});
@@ -107,7 +107,7 @@ async function relay(request:NextRequest) {
    init.body=request.body?.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({transform(chunk,controller){received+=chunk.byteLength;if(received>cap)controller.error(new Error("Request exceeded size limit"));else controller.enqueue(chunk);}}))||null;
    init.duplex="half";
   }
-  return relayResponse(await fetch(dest,init));
+  return relayResponse(await fetch(dest,init), path === "/login" && request.method === "POST");
  } catch {return fail(503,"The private finance service is temporarily unavailable.");}
 }
 export const GET=relay;
