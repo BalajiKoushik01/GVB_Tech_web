@@ -1,11 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export const PageTransition = ({ children }: { children: React.ReactNode }) => {
     const pathname = usePathname();
+    const reducedMotion = useReducedMotion();
+    if (reducedMotion) return <>{children}</>;
 
     return (
         <AnimatePresence mode="wait" initial={false}>

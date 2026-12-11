@@ -3,7 +3,7 @@
 ## Release checklist
 
 1. Open a feature-branch pull request; require TypeScript, lint, unit tests, audit and production build checks to pass on the **exact head SHA**.
-2. Open the Vercel preview for that SHA. Validate home, services, portfolio details, blog, careers, contact, brochure, privacy/terms, `sitemap.xml` and `robots.txt`.
+2. Open the Vercel preview for that SHA. Validate home, services, portfolio details, blog, careers, contact, company profile access, privacy/terms, `sitemap.xml` and `robots.txt`.
 3. Test 320/375/768/1024/1440 CSS-pixel widths, mobile menu, brand navigation to home, Tab/Shift-Tab focus, Escape/close interactions and reduced-motion behavior.
 4. Only with **authorised synthetic data** and configured MongoDB, test one contact submission and confirm exactly one new record in `gvb-tech.enquiries`. Also test failure behavior with missing configuration.
 5. If AI is enabled, test provider failures, response times, and usage budgets. If not enabled, verify the unavailable message.
@@ -34,6 +34,15 @@ Use Vercel's dashboard to redeploy or promote the **last known-good deployment**
 | _Fill before release_ | | | | | |
 
 See [deployment architecture](deployment-cloudflare-vercel.md) for DNS/Cloudflare specifics and [quality checklist](quality-review.md) for manual testing.
+
+### Private workspace
+
+The public Admin link opens /admin/workspace. The route verifies the existing
+Finance Desk session on the server. Signed-out visitors are sent to /admin.
+Finance records and permissions remain in Finance Desk. The workspace is a
+navigation page and does not access finance records or create a second set of roles.
+On a canonical-domain test environment, verify sign-in, authorization, logout
+and denied access with approved test accounts before production promotion.
 
 ### Business intelligence and privacy-aware attribution
 

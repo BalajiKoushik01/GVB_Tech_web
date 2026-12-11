@@ -27,8 +27,9 @@ test("internal navigation uses a visible chevron, and every main link loads", as
         const glyph=link.locator("svg.lucide-chevron-right");
         await expect(glyph,href).toBeVisible();
         expect((await glyph.boundingBox())?.width).toBeGreaterThanOrEqual(14);
-        const response=await request.get(href);
-        expect(response.status(),href).toBe(200);
+        const response=await request.get(href,{maxRedirects:0});
+        expect(response.status(),href).toBe(href==="/admin/workspace"?308:200);
+        if (href==="/admin/workspace") expect(response.headers().location).toBe("https://gvbtech.in/admin/workspace");
     }
     await links.filter({hasText:"Markets"}).click();
     await expect(page).toHaveURL(/\/markets$/);
@@ -45,4 +46,31 @@ test("Markets links both official exchanges, dates the recap and keeps recent co
     await expect(page.locator(".markets-edition-note time")).toContainText("IST");
     await expect(page.locator(".markets-archive-row[href$='2026-12-11-afternoon']")).toBeVisible();
     await expect(page.locator(".markets-archive-row[href$='2026-12-10-close']")).toBeVisible();
+});
+
+test("tools and admin are reachable by keyboard and the mobile menu restores focus", async ({ page }) => {
+    await page.goto("/");
+    const desktop = page.getByRole("navigation", { name: "Primary navigation" });
+    await expect(desktop.getByRole("link", { name: "Admin" })).toHaveAttribute("href", "/admin/workspace");
+    const tools = desktop.locator("summary");
+    await tools.focus();
+    await tools.press("Enter");
+    await expect(desktop.getByRole("link", { name: "Workflow calculator" })).toBeVisible();
+    await tools.press("Escape");
+    await expect(tools).toBeFocused();
+    await expect(desktop.getByRole("link", { name: "Workflow calculator" })).toBeHidden();
+
+    await page.setViewportSize({ width: 390, height: 700 });
+    const menu = page.getByRole("button", { name: "Open menu" });
+    await menu.focus();
+    await menu.press("Enter");
+    const mobile = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(mobile.getByRole("link", { name: "Admin" })).toHaveAttribute("href", "/admin/workspace");
+    const contact = mobile.getByRole("link", { name: "Start a conversation" });
+    await expect(contact).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(contact).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(mobile).toBeHidden();
 });

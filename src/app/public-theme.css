@@ -58,7 +58,7 @@
   background: var(--gvb-ice);
   color: var(--gvb-ink-on-paper);
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--gvb-radius-control);
   font-size: .9rem;
   font-weight: 660;
 }
@@ -69,14 +69,14 @@
 .gvb-public-page.gvb-journal { padding: 0; }
 .gvb-public-page.gvb-contact-editorial { padding: 0; }
 .gvb-public-page.gvb-careers-editorial { background: var(--gvb-paper); color: var(--gvb-ink-on-paper); }
-.gvb-public-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gvb-public-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gvb-card-gap); }
 .gvb-public-card {
   display: grid;
   align-content: start;
   gap: 10px;
   min-width: 0;
   border: 1px solid var(--gvb-rule);
-  border-radius: 12px;
+  border-radius: var(--gvb-radius-card);
   background: var(--gvb-card);
   padding: clamp(17px, 2.5vw, 28px);
 }
@@ -84,13 +84,43 @@
 .gvb-public-card p { color: var(--gvb-muted-on-paper); font-size: .95rem; line-height: 1.65; }
 .gvb-public-card svg { color: var(--gvb-guide-highlight); flex-shrink: 0; }
 .gvb-public-section-title { color: var(--gvb-ink-on-paper); font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 650; letter-spacing: -.04em; margin-bottom: 16px; }
-.gvb-public-section + .gvb-public-section { margin-top: clamp(30px, 5vw, 65px); }
+.gvb-public-section + .gvb-public-section { margin-top: var(--gvb-section-gap); }
 .gvb-public-inline-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gvb-guide-cta); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .gvb-public-inline-cta svg { flex-shrink: 0; }
-.gvb-public-panel-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.gvb-public-panel-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--gvb-card-gap); }
 .gvb-public-panel-row p { color: var(--gvb-muted-on-paper); }
 @media (max-width: 760px) {
   .gvb-public-card-grid { grid-template-columns: minmax(0, 1fr); }
   .gvb-public-masthead-inner { padding-block: 36px; }
 }
 .gvb-public-step-number { color: var(--gvb-guide-highlight); font-size: .83rem; letter-spacing: .11em; }
+
+/* Palette source: the editorial homepage restored in 2309b46. */
+:root {
+  --gvb-radius-control: 7px;
+  --gvb-radius-card: 12px;
+  --gvb-section-gap: clamp(30px, 5vw, 65px);
+  --gvb-card-gap: clamp(12px, 1.5vw, 20px);
+  --gvb-focus-ring: var(--gvb-accent-light);
+}
+.gvb-public-page {
+  color-scheme: light;
+  --gvb-focus-ring: var(--gvb-accent-on-paper);
+}
+.gvb-public-page .gvb-public-masthead {
+  color-scheme: dark;
+  --gvb-focus-ring: var(--gvb-accent-light);
+}
+.gvb-public-page :is(a, button, input, select, textarea, summary):focus-visible,
+.gvb-premium :is(a, button):focus-visible {
+  outline: 2px solid var(--gvb-focus-ring);
+  outline-offset: 3px;
+}
+.gvb-premium .gvb-resources { --gvb-focus-ring: var(--gvb-accent-on-paper); }
+.gvb-resource-link > span time { letter-spacing: .045em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gvb-site-header a::after, .gvb-resource-link { transition: none; }
+  .gvb-resource-link:hover { transform: none; }
+}
