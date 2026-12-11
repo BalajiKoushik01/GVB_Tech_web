@@ -103,3 +103,35 @@ test("market edition uses real publication details instead of an illustrative ch
   await expect(page).toHaveURL(/\/markets\/[a-z0-9-]+$/);
   await expect(page.locator(".markets-article h1")).toBeVisible();
 });
+
+test("the dimensional homepage keeps service links accessible with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const panel = page.getByRole("region", { name: "Explore what we build" });
+  const links = panel.getByRole("list").getByRole("link");
+  await expect(links).toHaveCount(3);
+  const service = panel.getByRole("link", { name: "Workflow automation" });
+  await service.focus();
+  await expect(service).toBeFocused();
+  await expect(panel.locator(".gvb-system-plane").nth(1)).toHaveCSS("border-top-color", "rgb(180, 217, 238)");
+  await service.press("Enter");
+  await expect(page).toHaveURL(/\/services\/business-process-automation$/);
+});
+
+test("visitors can step through the sample invoice in the workflow demo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try the workflow demo" }).click();
+  await expect(page).toHaveURL(/#workflow-demo$/);
+  const demo = page.getByRole("region", { name: "See an invoice move from inbox to approval." });
+  await expect(demo.getByRole("heading", { name: "Read the incoming invoice" })).toBeVisible();
+  await demo.getByRole("button", { name: "Match" }).click();
+  await expect(demo.getByText("Supplier and amount match")).toBeVisible();
+  const approve = demo.getByRole("button", { name: "Approve" });
+  await approve.focus();
+  await approve.press("Enter");
+  await expect(approve).toHaveAttribute("aria-pressed", "true");
+  await expect(demo.getByText("Approved by a reviewer")).toBeVisible();
+  await expect(demo.getByRole("button", { name: "Match" })).toHaveAttribute("aria-pressed", "false");
+});

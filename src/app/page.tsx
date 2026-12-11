@@ -2,6 +2,9 @@ import { articles as journalArticles } from "./blog/articles";
 import { getMarketArticles,formatMarketPublication } from "./markets/articles";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { SystemLayers } from "@/components/experience/SystemLayers";
+import { WorkflowDemo } from "@/components/experience/WorkflowDemo";
+import "./home-experience.css";
 import { AdaptiveGlobe } from "@/components/experience/AdaptiveGlobe";
 import { ArrowUpRight, ArrowRight, Layers3, Workflow, BrainCircuit, ChartNoAxesCombined, MonitorSmartphone, Compass, BookOpen, PanelsTopLeft, Newspaper } from "lucide-react";
 export const metadata=pageMetadata("/","Custom Software & Business Automation in India","GVB Tech Solutions in Andhra Pradesh builds custom software, workflow automation, AI systems, dashboards and websites. Explore our free tools or discuss a project.");
@@ -38,10 +41,18 @@ export default function Home() {
          </div>
          <div className="gvb-hero-note"><span className="gvb-note-line"/>Not sure where to start? <Link href="/#project-guide" className="underline">Use the interactive project guide.</Link></div>
        </div>
-       <div className="gvb-hero-visual" id="project-guide"><AdaptiveGlobe/>
-       </div>
+       <SystemLayers />
      </div>
-     <div className="gvb-shell gvb-hero-bottom"><span>Custom software</span><span>Workflow automation</span><span>Applied AI</span><span>Data & analytics</span></div>
+   </section>
+   <WorkflowDemo />
+   <section className="gvb-project-start" id="project-guide" aria-labelledby="project-start-title">
+     <div className="gvb-shell gvb-project-start-grid">
+       <div className="gvb-project-start-copy">
+         <h2 id="project-start-title">Turn a business problem into a project brief</h2>
+         <p>Pick a challenge, review a suggested first step, and prepare a brief you can share with your team or send to us.</p>
+       </div>
+       <AdaptiveGlobe />
+     </div>
    </section>
    <section className="gvb-resources gvb-discovery" aria-labelledby="discover-resources"><div className="gvb-shell"><div className="gvb-resources-header"><div><p className="gvb-label">FREE PUBLIC RESOURCES</p><h2 id="discover-resources">Free tools, guides and market updates</h2></div><p>Try the calculator or textile editor, or read the journal and market updates. No account needed.</p></div><div className="gvb-discover-grid">
    {[
