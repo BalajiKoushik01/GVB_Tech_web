@@ -126,9 +126,6 @@
 .gvb-back-to-top{position:fixed;bottom:23px;right:23px;z-index:95;display:flex;align-items:center;gap:7px;background:var(--gvb-ice);color:#234b60;border:1px solid #88a6b6;box-shadow:0 6px 25px #081f3933;padding:11px 13px;border-radius:5px;font-size:12px;font-weight:710;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;cursor:pointer}
 .gvb-back-to-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
 .gvb-back-to-top:hover{background:#fff;transform:translateY(-3px)}
-.gvb-contact-context{display:flex;align-items:start;gap:12px;padding:13px;border-top:1px solid #ffffff25;color:#b2c6d7}
-.gvb-contact-context svg{flex-shrink:0;margin-top:2px}
-.gvb-contact-context p{font-size:13px;line-height:1.65}
 .gvb-first-conversation{background:var(--gvb-card);color:#1c3648;padding:100px 0}
 .gvb-first-conversation-grid{display:grid;grid-template-columns:.85fr 1fr;gap:11%}
 .gvb-first-conversation .gvb-label{color:#4a758c}
@@ -169,19 +166,16 @@
 }
 
 /* Bring enquiry and careers pages into the same visual language. */
-.gvb-contact-editorial,.gvb-careers-editorial{background:var(--gvb-dark-wash);color:var(--gvb-on-dark)}
-.gvb-contact-editorial h1,.gvb-careers-editorial h1{font-size:clamp(44px,6vw,85px);text-transform:none;font-weight:640;letter-spacing:-.055em;line-height:1.08}
-.gvb-contact-editorial h1 .text-gradient,.gvb-careers-editorial h1 .text-gradient{background-image:linear-gradient(105deg,var(--gvb-accent-light),var(--gvb-ice));font-weight:640}
-.gvb-contact-editorial>section>p,.gvb-careers-editorial>div>div:first-child>p{max-width:790px;font-weight:400;line-height:1.75}
-.gvb-contact-editorial h3,.gvb-careers-editorial h2,.gvb-careers-editorial h3{font-weight:650;letter-spacing:-.035em;text-transform:none}
-.gvb-contact-editorial .liquid-glass,.gvb-contact-editorial [class*="backdrop-blur-3xl"],.gvb-careers-editorial .liquid-glass{box-shadow:0 12px 35px #0003}
-.gvb-contact-editorial input,.gvb-contact-editorial textarea,.gvb-contact-editorial select{font-size:14px;line-height:1.55}
-.gvb-contact-editorial label{font-weight:650;letter-spacing:.055em}
-.gvb-contact-editorial [type="submit"]{font-size:14px;text-transform:none;font-weight:700;letter-spacing:normal;min-height:54px;border-radius:6px;box-shadow:none}
+.gvb-careers-editorial{background:var(--gvb-dark-wash);color:var(--gvb-on-dark)}
+.gvb-careers-editorial h1{font-size:clamp(44px,6vw,85px);text-transform:none;font-weight:640;letter-spacing:-.055em;line-height:1.08}
+.gvb-careers-editorial h1 .text-gradient{background-image:linear-gradient(105deg,var(--gvb-accent-light),var(--gvb-ice));font-weight:640}
+.gvb-careers-editorial>div>div:first-child>p{max-width:790px;font-weight:400;line-height:1.75}
+.gvb-careers-editorial h2,.gvb-careers-editorial h3{font-weight:650;letter-spacing:-.035em;text-transform:none}
+.gvb-careers-editorial .liquid-glass{box-shadow:0 12px 35px #0003}
 .gvb-careers-editorial .font-black{font-weight:650}
 .gvb-careers-editorial .uppercase{text-transform:none}
 .gvb-careers-editorial .tracking-widest{letter-spacing:.065em}
 .gvb-careers-editorial .rounded-\[4rem\]{border-radius:18px}
-.gvb-contact-editorial a:focus-visible,.gvb-careers-editorial a:focus-visible{outline:2px solid #a0def2;outline-offset:3px}
+.gvb-careers-editorial a:focus-visible{outline:2px solid #a0def2;outline-offset:3px}
 
 .gvb-insights-date{display:block;color:var(--gvb-muted-on-paper);font-size:.875rem;margin-bottom:12px}

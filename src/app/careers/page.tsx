@@ -32,14 +32,14 @@ const areasOfInterest = [
 
 export default function CareersPage() {
     return (
-        <div className="gvb-careers-editorial min-h-[100dvh] pt-32 pb-20 relative">
+        <div className="gvb-careers-editorial min-h-[100dvh] pt-16 md:pt-24 pb-20 relative">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Hero */}
                 <div className="text-center mb-24">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-block px-4 py-1.5 rounded-full bg-gvb-cyan/10 border border-gvb-cyan/20 text-gvb-cyan text-xs font-black uppercase tracking-[0.2em] mb-6"
+                        className="inline-block px-4 py-1.5 rounded-full bg-[var(--gvb-panel)] border border-[var(--gvb-line)] text-[color:var(--gvb-accent-light)] text-xs font-black uppercase tracking-[0.2em] mb-6"
                     >
                         BUILD WITH GVB TECH
                     </motion.div>
@@ -69,7 +69,7 @@ export default function CareersPage() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-4xl font-black mb-8 text-white uppercase tracking-tighter">Our <span className="text-gvb-cyan">Engineering</span> Culture</h2>
+                            <h2 className="text-4xl font-black mb-8 text-white uppercase tracking-tighter">Our <span className="text-[color:var(--gvb-accent-light)]">Engineering</span> Culture</h2>
                             <div className="space-y-6">
                                 <CultureItem 
                                     icon={Zap} 
@@ -94,9 +94,9 @@ export default function CareersPage() {
                             viewport={{ once: true }}
                             className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl"
                         >
-                            <div className="absolute inset-0 bg-gradient-to-br from-gvb-blue/20 to-transparent z-10" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-[var(--gvb-blue)]/20 to-transparent z-10" />
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <Rocket className="w-32 h-32 text-gvb-cyan animate-pulse" />
+                                <Rocket className="w-32 h-32 text-[color:var(--gvb-accent-light)] animate-pulse" />
                             </div>
                         </motion.div>
                     </div>
@@ -124,13 +124,13 @@ export default function CareersPage() {
                             transition={{ delay: i * 0.1 }}
                         >
                             <GlassCard hoverEffect={true} className="h-full flex flex-col p-8 !bg-white/5 backdrop-blur-3xl border-white/10">
-                                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6 text-gvb-cyan">
+                                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6 text-[color:var(--gvb-accent-light)]">
                                     <pos.icon className="w-6 h-6" />
                                 </div>
                                 <h3 className="text-2xl font-black mb-2 text-white uppercase tracking-tight">{pos.title}</h3>
-                                <p className="text-gvb-cyan/80 text-xs font-black mb-4 uppercase tracking-widest">{pos.dept} • {pos.type}</p>
+                                <p className="text-[color:var(--gvb-accent-light)] text-xs font-black mb-4 uppercase tracking-widest">{pos.dept} • {pos.type}</p>
                                 <p className="text-white/60 font-bold mb-8 flex-grow">{pos.desc}</p>
-                                <Link href="/contact" className="group flex items-center gap-2 text-white font-black uppercase text-sm tracking-widest hover:text-gvb-cyan transition-colors">
+                                <Link href="/contact" className="group flex items-center gap-2 text-white font-black uppercase text-sm tracking-widest hover:text-[color:var(--gvb-accent-light)] transition-colors">
                                     Introduce yourself <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </Link>
                             </GlassCard>
@@ -140,7 +140,7 @@ export default function CareersPage() {
 
                 {/* CTA */}
                 <div className="liquid-glass p-12 md:p-20 text-center rounded-[4rem] relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-gvb-blue/10 to-gvb-cyan/10 opacity-50" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[var(--gvb-blue)]/10 to-[var(--gvb-panel)] opacity-50" />
                     <div className="relative z-10">
                         <h2 className="text-3xl md:text-5xl font-black mb-8 text-white uppercase tracking-tighter">Have relevant work to share?</h2>
                         <p className="text-xl text-white/60 mb-10 max-w-2xl mx-auto font-bold">Interested in working on practical engineering problems? Share what you have built and the kind of work you would like to pursue. This is an expression of interest, not a confirmed vacancy.</p>
@@ -157,7 +157,7 @@ export default function CareersPage() {
 function CultureItem({ icon: Icon, title, desc }: { icon: React.ComponentType<{ className?: string }>, title: string, desc: string }) {
     return (
         <div className="flex gap-6">
-            <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center shrink-0 text-gvb-cyan">
+            <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center shrink-0 text-[color:var(--gvb-accent-light)]">
                 <Icon className="w-6 h-6" />
             </div>
             <div>

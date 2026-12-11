@@ -69,11 +69,10 @@
   .gvb-guide-action textarea,
   .gvb-insights-controls input,
   .gvb-estimator-field input,
-  .gvb-contact-editorial :is(input, select, textarea),
   .markets-filters :is(input, select) { font-size: 16px; }
   .gvb-insights-controls, .gvb-insights-controls > *, .gvb-estimator-columns > *,
   .gvb-longread-layout > *, .markets-filters > *, .markets-feature > * { min-width: 0; }
-  .gvb-contact-editorial, .gvb-longread-body, .markets-article { overflow-wrap: anywhere; }
+  .gvb-longread-body, .markets-article { overflow-wrap: anywhere; }
   .gvb-back-to-top { bottom: max(15px, env(safe-area-inset-bottom)); }
 }
 

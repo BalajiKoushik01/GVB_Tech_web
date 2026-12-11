@@ -16,6 +16,7 @@
   --gvb-accent-on-paper:#155bb0;
   --gvb-rule:#ccd7e6;
   --gvb-line:rgba(255,255,255,.13);
+  --gvb-dark-outline:#62748e;
   --gvb-hero-navy:#0c1928;
   --gvb-editorial-paper:#e8edf1;
   --gvb-guide-paper:#f5f4ef;
@@ -47,7 +48,7 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 .gvb-desktop-nav{display:flex;align-items:center;gap:30px}
 .gvb-desktop-nav a{color:#b5c1d2;font-size:13px;font-weight:500;text-decoration:none;transition:color .2s}
 .gvb-desktop-nav a:hover,.gvb-desktop-nav a.active{color:#fff}
-.gvb-header-cta{display:flex;align-items:center;gap:12px;text-decoration:none;color:#09172b;background:#e8f0ff;font-size:13px;font-weight:700;padding:12px 17px;border-radius:7px;white-space:nowrap}
+.gvb-header-cta{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gvb-ink-on-paper);background:var(--gvb-ice);font-size:13px;font-weight:700;padding:12px 17px;border-radius:7px;white-space:nowrap}
 .gvb-header-cta:hover{background:white}
 .gvb-menu-toggle{display:none;color:#fff;background:transparent;border:1px solid #ffffff33;padding:10px;border-radius:8px;min-height:44px;min-width:44px;align-items:center;justify-content:center}
 .gvb-mobile-nav{display:none}
@@ -65,7 +66,7 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 .gvb-btn:hover{transform:translateY(-2px)}
 .gvb-btn-primary{background:var(--gvb-ice);color:#0c1c33}
 .gvb-btn-primary:hover{background:#fff}
-.gvb-btn-quiet{background:transparent;border:1px solid #62748e;color:#f2f7ff}
+.gvb-btn-quiet{background:transparent;border:1px solid var(--gvb-dark-outline);color:var(--gvb-on-dark)}
 .gvb-btn-quiet:hover{background:#ffffff12}
 .gvb-hero-note{display:flex;align-items:center;gap:14px;color:#8095af;font-size:12px;margin-top:63px}
 .gvb-note-line{height:1px;width:34px;background:#608dcc}
@@ -384,7 +385,7 @@ input,textarea,[contenteditable="true"]{cursor:text}
 @media(prefers-reduced-motion:reduce){.gvb-systems-flowline span,.gvb-systems-detail{animation:none!important}.gvb-systems-tab,.gvb-systems-node,.gvb-systems-link{transition:none!important}}
 
 /* Editorial design refresh: intentional hierarchy, understated materiality, practical interaction. */
-.gvb-site-header{background:rgba(8,17,29,.94);backdrop-filter:blur(14px);border-bottom:1px solid #d3e4fa20;box-shadow:none}
+.gvb-site-header{background:color-mix(in srgb,var(--gvb-hero-navy) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--gvb-line);box-shadow:none}
 .gvb-header-inner{gap:22px}
 .gvb-brand{position:relative;z-index:7;flex-shrink:0;cursor:pointer!important;translate:none!important;transform:none!important;min-height:56px;padding:7px 8px 7px 0;border-radius:5px}
 .gvb-brand,.gvb-brand *{pointer-events:auto}

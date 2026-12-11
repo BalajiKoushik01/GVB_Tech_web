@@ -44,10 +44,10 @@ test("desktop sections use the same homepage paper and ink", async ({ page }) =>
     await page.goto(path);
     await expect(page.locator(selector)).toHaveCSS("background-color", color);
   }
-  for (const [path, selector] of [["/contact", ".gvb-contact-editorial"], ["/careers", ".gvb-careers-editorial"]]) {
-    await page.goto(path);
-    await expect(page.locator(selector)).toHaveCSS("background-image", /132e55|19, 46, 85/);
-  }
+  await page.goto("/contact");
+  await expect(page.locator(".gvb-contact-editorial")).toHaveCSS("background-color", "rgb(12, 25, 40)");
+  await page.goto("/careers");
+  await expect(page.locator(".gvb-careers-editorial")).toHaveCSS("background-image", /132e55|19, 46, 85/);
 });
 test("mobile navigation reaches themed pages without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
