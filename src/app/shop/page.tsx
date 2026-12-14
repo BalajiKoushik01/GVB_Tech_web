@@ -17,6 +17,7 @@ export default function SareeStorePage() {
   return <div className="gvb-public-page">
     <PublicMasthead label="GVB Textiles" title="GVB Saree" accent="Store." description="Browse saree designs and ask us about availability, pricing and delivery.">
       <a className="gvb-public-action" href={shopUrl}>Open saree collection <ArrowUpRight size={17} aria-hidden="true"/></a>
+      <Link className="gvb-public-action is-quiet" href="/tools/weavecore">Try WeaveCore <ArrowRight size={17} aria-hidden="true"/></Link>
       <Link className="gvb-public-action is-quiet" href="/portfolio">Explore our technology <ArrowRight size={17} aria-hidden="true"/></Link>
     </PublicMasthead>
     <div className="gvb-shell gvb-public-body">

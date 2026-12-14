@@ -1,0 +1,64 @@
+.wc-intro {
+  padding: clamp(25px, 3vw, 45px) 3%;
+  background: var(--gvb-hero-navy);
+  color: var(--gvb-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.wc-intro h1 {
+  font:
+    650 clamp(26px, 3vw, 42px)/1.08 var(--font-sans, Arial),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.wc-intro p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gvb-muted);
+}
+.wc-intro nav {
+  display: flex;
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid var(--gvb-line);
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.wc-intro nav a {
+  color: var(--gvb-on-dark);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 13px;
+  border-radius: 6px;
+}
+.wc-intro nav a[aria-current] {
+  background: var(--gvb-paper);
+  color: var(--gvb-ink-on-paper);
+}
+.wc-intro a:focus-visible,
+.wc-intro a:hover {
+  outline: 2px solid var(--gvb-accent-light);
+  outline-offset: 2px;
+}
+@media (max-width: 500px) {
+  .wc-intro {
+    padding-inline: 16px;
+  }
+  .wc-intro nav a {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+}
+.wc-manual .studio :is(h1, h2, h3),
+.wc-graph .studio :is(h2, h3) {
+  color: var(--ink);
+  letter-spacing: normal;
+}
+.wc-graph .studio button svg {
+  display: inline-block;
+}

@@ -5,6 +5,7 @@ test('visitors can open the trial, edit a sample and export indexed artwork', as
   await page.goto('/services');
   await page.getByRole('main').getByRole('link', { name: 'Try WeaveCore' }).click();
   await expect(page.getByRole('heading', { name: 'Try WeaveCore' })).toBeVisible();
+  await page.getByRole('link', { name: 'Manual studio' }).click();
   await page.getByRole('button', { name: 'Try the sample design' }).click();
   const canvas = page.getByLabel('Editable indexed design');
   await expect(canvas).toBeVisible();
@@ -28,6 +29,7 @@ test('visitors can open the trial, edit a sample and export indexed artwork', as
 test('saree photo mode requires a fabric selection and extracts a smaller repeat', async ({ page }) => {
   await page.goto('/tools/weavecore');
   // Wait for React hydration before dispatching a file-input change.
+  await page.getByRole('link', { name: 'Manual studio' }).click();
   await page.getByRole('button', { name: 'Try the sample design' }).click();
   await expect(page.getByLabel('Editable indexed design')).toBeVisible();
   const encoded = await page.evaluate(() => {
@@ -89,6 +91,7 @@ test('saree photo mode requires a fabric selection and extracts a smaller repeat
 test('assemble separate border and body projects and export the joined design', async ({ page }) => {
   await page.goto('/tools/weavecore');
   // Prove the client studio has hydrated before dispatching its file-input change.
+  await page.getByRole('link', { name: 'Manual studio' }).click();
   await page.getByRole('button', { name: 'Try the sample design' }).click();
   await expect(page.getByLabel('Editable indexed design')).toBeVisible();
   const makePanel = (name: string, palette: number[][], names: string[], indices: number[]) => ({
@@ -116,4 +119,43 @@ test('assemble separate border and body projects and export the joined design', 
   const start = bmp.readUInt32LE(10);
   expect([...bmp.subarray(start, start + 3)]).toEqual([1, 2, 1]);
   expect([...bmp.subarray(start + 4, start + 7)]).toEqual([0, 0, 0]);
+});
+
+test('shop opens the automatic graph, with keyboard access and exact panel export', async ({ page }) => {
+  await page.goto('/shop');
+  await page.getByRole('main').getByRole('link', { name: 'Try WeaveCore' }).click();
+  const button = page.getByRole('button', { name: 'Try a sample' });
+  await button.focus();
+  await button.press('Enter');
+  const canvas = page.getByLabel('Editable indexed design');
+  await expect(canvas).toHaveAttribute('width', '72');
+  await expect(canvas).toHaveAttribute('height', '84');
+  await expect(page.getByRole('status')).toContainText('Suggested repeat');
+  await page.getByLabel('Black & white view').check();
+  await page.getByRole('combobox', { name: 'Layout', exact: true }).selectOption('brick');
+  await page.getByLabel('Panel columns').fill('157');
+  await page.getByLabel('Panel rows').fill('181');
+  await page.getByRole('button', { name: 'Build editable panel' }).click();
+  await expect(canvas).toHaveAttribute('width', '157');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export indexed BMP', exact: true }).click();
+  const file = await readFile(await (await download).path());
+  expect(file.readUInt16LE(28)).toBe(8);
+  expect(file.readInt32LE(18)).toBe(157);
+  expect(file.readInt32LE(22)).toBe(181);
+  expect(file[54]).not.toBe(file[56]); // preview did not remove the ground colour
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(canvas).toHaveAttribute('height', '84');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Saree Shop example runs the folded photo through the editable graph workflow', async ({page}) => {
+  await page.goto('/tools/weavecore');
+  await page.getByRole('button', {name: 'Try a Saree Shop photo'}).click();
+  await expect(page.getByRole('status')).toContainText('Suggested repeat');
+  await expect(page.getByLabel('Editable indexed design')).toBeVisible();
+  await expect(page.locator('.reference-map .crop-box')).toBeVisible();
+  await page.getByRole('button', {name:'Change crop'}).click();
+  await expect(page.getByRole('button', {name:'Search inside box'})).toBeVisible();
 });

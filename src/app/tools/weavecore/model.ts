@@ -47,9 +47,25 @@ export function validRegion(value: unknown, w: number, h: number): value is Regi
   return typeof r.name === 'string' && r.name.length <= 80 && [r.x, r.y, r.width, r.height].every(Number.isInteger)
     && r.x >= 0 && r.y >= 0 && r.width > 0 && r.height > 0 && r.x + r.width <= w && r.y + r.height <= h;
 }
+function transformReview(d: Design, width: number, height: number, source: (x: number, y: number) => number) {
+  if (typeof d.provenance.review !== 'string') return d.provenance;
+  const bits = atob(d.provenance.review),
+    out = new Uint8Array(Math.ceil((width * height) / 8));
+  let count = 0;
+  for (let i = 0; i < width * height; i++) {
+    const p = source(i % width, Math.floor(i / width));
+    if (bits.charCodeAt(p >> 3) & (1 << (p % 8))) {
+      out[i >> 3] |= 1 << (i % 8);
+      count++;
+    }
+  }
+  let raw = '';
+  for (let i = 0; i < out.length; i += 8192) raw += String.fromCharCode(...out.subarray(i, i + 8192));
+  return { ...d.provenance, review: count ? btoa(raw) : null, disputed: count };
+}
 export function crop(d: Design, r: Region): Design {
   if (!validRegion(r, d.width, d.height)) throw Error('Selection is outside the design');
-  const out = clone(d); out.width = r.width; out.height = r.height; out.regions = [];
+  const out = clone(d); out.provenance = transformReview(d, r.width, r.height, (x,y)=>(y+r.y)*d.width+x+r.x); out.width = r.width; out.height = r.height; out.regions = [];
   out.pixels = new Uint8Array(r.width * r.height);
   for (let y = 0; y < r.height; y++) out.pixels.set(d.pixels.subarray((y + r.y) * d.width + r.x, (y + r.y) * d.width + r.x + r.width), y * r.width);
   return out;
@@ -61,7 +77,7 @@ export function tile(d: Design, across: number, down: number, mode: RepeatMode =
 
 export function tileToSize(d: Design, width: number, height: number, mode: RepeatMode = 'straight'): Design {
   if (!sizeOK(width, height)) throw Error('Choose valid panel dimensions, up to four million cells.');
-  const out = { ...clone(d), width, height, regions: [] };
+  const out = { ...clone(d), width, height, regions: [], provenance: {...d.provenance,review:null} };
   out.pixels = new Uint8Array(out.width * out.height);
   for (let y = 0; y < out.height; y++) {
     for (let x = 0; x < out.width; x++) {
@@ -72,6 +88,7 @@ export function tileToSize(d: Design, width: number, height: number, mode: Repea
 }
 export function flip(d: Design, horizontal: boolean): Design {
   const out = clone(d);
+  out.provenance=transformReview(d,d.width,d.height,(x,y)=>(horizontal?y:d.height-y-1)*d.width+(horizontal?d.width-x-1:x));
   for (let y = 0; y < d.height; y++) for (let x = 0; x < d.width; x++) out.pixels[y * d.width + x] = d.pixels[(horizontal ? y : d.height - 1 - y) * d.width + (horizontal ? d.width - 1 - x : x)];
   out.regions = d.regions.map(r => ({ ...r, x: horizontal ? d.width - r.x - r.width : r.x, y: horizontal ? r.y : d.height - r.y - r.height }));
   return out;
@@ -167,4 +184,119 @@ export function replaceIndex(design: Design, source: number, target: number, sel
     }
   }
   return next;
+}
+
+export type Layout = 'straight' | 'brick' | 'drop' | 'mirror' | 'single';
+export type Plan = {
+  width: number;
+  height: number;
+  gapX: number;
+  gapY: number;
+  ground: number;
+  layout: Layout;
+};
+export function expand(d: Design, p: Plan): Design {
+  const { width, height, gapX, gapY, ground, layout } = p;
+  if (
+    !sizeOK(width, height) ||
+    ![gapX, gapY].every((v) => Number.isInteger(v) && v >= 0 && v <= 16384) ||
+    !Number.isInteger(ground) ||
+    !d.palette[ground]
+  )
+    throw Error('Check dimensions, spacing and ground index. Maximum 4 million cells.');
+  const out = {
+    ...d,
+    width,
+    height,
+    regions: [],
+    pixels: new Uint8Array(width * height),
+    provenance: { ...d.provenance, review: null, expansion: { ...p, source: [d.width, d.height] } },
+  };
+  const sx = d.width + gapX,
+    sy = d.height + gapY;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      let i = x,
+        j = y;
+      if (layout === 'single') {
+        i = Math.floor(((x + 0.5) * d.width) / width);
+        j = Math.floor(((y + 0.5) * d.height) / height);
+      } else {
+        if (layout === 'brick' && Math.floor(y / sy) % 2) i += Math.ceil(sx / 2);
+        if (layout === 'drop' && Math.floor(x / sx) % 2) j += Math.ceil(sy / 2);
+        i %= sx;
+        j %= sy;
+        if (i >= d.width || j >= d.height) {
+          out.pixels[y * width + x] = ground;
+          continue;
+        }
+        if (layout === 'mirror' && Math.floor(x / sx) % 2) i = d.width - 1 - i;
+      }
+      out.pixels[y * width + x] = d.pixels[j * d.width + i];
+    }
+  return out;
+}
+
+export type Piece = 'Body' | 'Left border' | 'Right border' | 'Pallu';
+export type Pieces = Partial<Record<Piece, Design>>;
+
+// Align side borders to the body length. The pallu is a single complete panel.
+export function assemble(parts: Pieces, top: boolean): Design {
+  const body = parts.Body,
+    left = parts['Left border'],
+    right = parts['Right border'],
+    pallu = parts.Pallu;
+  if (!body) throw Error('Store a body first.');
+  const width = (left?.width ?? 0) + body.width + (right?.width ?? 0),
+    height = body.height + (pallu?.height ?? 0);
+  if (!sizeOK(width, height))
+    throw Error('Combined panel exceeds four million cells. Export panels separately.');
+  if (pallu && pallu.width !== width)
+    throw Error('Pallu needs ' + width + ' columns to span this body and borders. Resize or crop it first.');
+  const out: Design = {
+    ...body,
+    width,
+    height,
+    pixels: new Uint8Array(width * height),
+    regions: [],
+    names: [],
+    palette: [],
+    provenance: { assembly: true },
+    report: {
+      used_colors: 0,
+      rgb_mae: null,
+      exact_sampled_rgb: null,
+      notes: [
+        'Borders repeat down the body. Combined palette is indexed by colour and thread name. Check assignments before export.',
+      ],
+    },
+  };
+  const slots = new Map<string, number>();
+  function place(name: Piece, x: number, y: number, rows: number) {
+    const piece = parts[name];
+    if (!piece) return;
+    const map = new Uint8Array(piece.palette.length);
+    for (const index of new Set(piece.pixels)) {
+      const rgb = piece.palette[index],
+        key = rgb.join(',') + '|' + piece.names[index] + '|' + index;
+      if (!slots.has(key)) {
+        if (slots.size === 256) throw Error('Panels exceed 256 combined slots. Reduce colours first.');
+        slots.set(key, slots.size);
+        out.palette.push([...rgb]);
+        out.names.push(piece.names[index]);
+      }
+      map[index] = slots.get(key)!;
+    }
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < piece.width; i++)
+        out.pixels[(j + y) * width + x + i] = map[piece.pixels[(j % piece.height) * piece.width + i]];
+    out.regions.push({ name, x, y, width: piece.width, height: rows });
+  }
+  const offset = top ? (pallu?.height ?? 0) : 0;
+  place('Body', left?.width ?? 0, offset, body.height);
+  place('Left border', 0, offset, body.height);
+  place('Right border', (left?.width ?? 0) + body.width, offset, body.height);
+  place('Pallu', 0, top ? 0 : body.height, pallu?.height ?? 0);
+  out.report.used_colors = out.palette.length;
+  return out;
 }

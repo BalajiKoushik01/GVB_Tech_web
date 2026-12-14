@@ -48,7 +48,7 @@ export default function Home() {
     {href:"/tools/workflow-estimator",label:"BUSINESS TOOL",title:"Automation ROI calculator",description:"Estimate time recovered, annual capacity value and indicative payback.",icon:ChartNoAxesCombined},
     {href:"/markets",label:"MARKET UPDATES",title:"Indian stock market news",description:"Read source-linked trading-day editions and browse the archive.",icon:Newspaper},
     {href:"/blog",label:"THE JOURNAL",title:"Technology and business guides",description:"Practical explanations of automation, analytics and applied AI.",icon:BookOpen},
-    {href:"/tools/weavecore",label:"TEXTILE DESIGN",title:"Try WeaveCore",description:"Explore indexed colour editing, repeats and 8-bit BMP export.",icon:Layers3}
+    {href:"/tools/weavecore",label:"TEXTILE DESIGN",title:"Try WeaveCore",description:"Turn a saree screenshot into an editable motif, repeat it and export an indexed BMP.",icon:Layers3}
    ].map(item=><Link href={item.href} key={item.href} className="gvb-resource-link"><item.icon size={24}/><span>{item.label}</span><h3>{item.title}</h3><p>{item.description}</p><strong>Explore <ArrowUpRight size={17}/></strong></Link>)}
    </div></div></section>
    <section className="gvb-resources" aria-labelledby="latest-gvb-title">

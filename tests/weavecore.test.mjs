@@ -83,3 +83,32 @@ test('tiling to exact dimensions keeps indexed dots and crops the final copies',
   assert.deepEqual(panel.palette, input.palette);
   assert.throws(() => tileToSize(input, 5000, 5000));
 });
+
+test('a folded border has its own repeat axis despite a cord and unrelated fabric', async () => {
+  const { bandRepeats } = await import('../src/app/tools/weavecore/graph/bands.ts');
+  const width = 280, height = 192;
+  const box = { x: 13, y: 21, width, height };
+  const data = new Uint8ClampedArray(width * height * 4);
+  assert.deepEqual(bandRepeats({width, height, data}, box), []);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const motif = x > 55 && x < 102 && Math.abs(y % 24 - 12) + Math.abs(x % 22 - 11) < 9;
+    const light = x > 130 && x < 137 ? 255 : 27 + y / 4 + (motif ? 138 : x % 7);
+    data.set([light, light, light, 255], (y * width + x) * 4);
+  }
+  const [best] = bandRepeats({ width, height, data }, box);
+  assert.equal(best.axis, 'y');
+  assert.equal(best.height, 24);
+  assert.ok(best.x < box.x + 102 && best.x + best.width > box.x + 55);
+});
+
+test('thread separation follows a shallow fold and leaves indexed artwork intact', async () => {
+  const { threadMask } = await import('../src/app/tools/weavecore/graph/detect.ts');
+  const width = 120, height = 36;
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    const value = 32 + (i % width) + (i % 8 < 4 ? 64 : 0);
+    data.set([value, value, value, 255], 4*i);
+  }
+  const { mask } = threadMask({ data, width, height }, 0);
+  assert.ok(mask.every((v,i) => v === +(i % 8 < 4)));
+});
