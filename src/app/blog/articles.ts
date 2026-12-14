@@ -1,6 +1,34 @@
 export type JournalArticle={slug:string;title:string;category:"Automation"|"Applied AI"|"Analytics"|"Engineering";publishedAt?:string;sections:readonly (readonly [string,string])[]};
 export const articles:readonly JournalArticle[] = [
 {
+  "slug": "stock-reconciliation-before-discrepancies-grow",
+  "title": "Stock reconciliation: finding discrepancies before they become expensive",
+  "category": "Automation",
+  "publishedAt": "2026-12-14T10:48:39+05:30",
+  "sections": [
+    [
+      "Define what a stock balance means",
+      "Maintain a separate record for each item, variant and storage location. Calculate expected stock from opening quantity plus receipts and transfers in, less dispatches and transfers out, with approved adjustments recorded separately. Reserve quantities for orders without treating reservations as physical dispatches."
+    ],
+    [
+      "Count against a consistent cut-off",
+      "A physical count and a system balance must refer to the same moment. In a hypothetical stockroom, 120 opening units plus 30 receipts less 42 dispatches gives 108 expected units. If the count finds 105, investigate the three-unit difference rather than immediately changing the opening balance. Check whether movements during counting were recorded on the correct side of the cut-off."
+    ],
+    [
+      "Prevent duplicate movements",
+      "Assign each receipt, dispatch and transfer a unique transaction identifier. A repeated upload or network retry should not create a second movement. Record both sides of a transfer together, or explicitly mark stock as in transit until receipt is confirmed. Keep rejected imports visible so staff can resolve missing records."
+    ],
+    [
+      "Prioritise exceptions by operational impact",
+      "Show the expected and counted quantities, last movement, location and responsible reviewer in an exception queue. Review negative balances, unresolved transfers and repeated discrepancies first. A quantity difference alone does not establish theft or loss; timing, units of measure and incorrect variant selection may explain it."
+    ],
+    [
+      "Close the loop with an approved adjustment",
+      "Require a reason and supporting evidence before an authorised reviewer posts a correction. Retain the original count and movement history. Start with a small group of items, track unresolved discrepancies and time to resolution, and review whether the same causes recur before expanding the workflow."
+    ]
+  ]
+},
+{
   "slug": "from-website-visits-to-qualified-enquiries",
   "title": "From website visits to qualified enquiries: what should a business measure?",
   "category": "Analytics",
